@@ -1,0 +1,56 @@
+== wine: wine-11.0 (Staging)  mmdevapi.dll: 9c8f3cfc7247 (mmdevapi-patched.dll)  sink: 8 ch [FL,FR,FC,LFE,RL,RR,SL,SR]
+info8                        rc=0 [PROTON_SPATIAL_AUDIO_OBJECTS=128] info
+    GetMaxDynamicObjectCount hr 0 count 128
+    GetNativeStaticObjectTypeMask hr 0 mask 0x1fe
+    IsSpatialAudioStreamAvailable(ISpatialAudioObjectRenderStream) hr 0
+    IsSpatialAudioStreamAvailable(IAudioClient) hr 0x88890107
+    GetStaticObjectPosition(FrontLeft) hr 0 -0.5000 0.0000 -0.8660
+    GetStaticObjectPosition(FrontRight) hr 0 0.5000 0.0000 -0.8660
+    GetStaticObjectPosition(FrontCenter) hr 0 0.0000 0.0000 -1.0000
+    GetStaticObjectPosition(LowFrequency) hr 0 0.0000 0.0000 0.0000
+    GetStaticObjectPosition(SideLeft) hr 0 -1.0000 0.0000 0.0000
+    GetStaticObjectPosition(SideRight) hr 0 1.0000 0.0000 0.0000
+    GetStaticObjectPosition(BackLeft) hr 0 -0.5000 0.0000 0.8660
+    GetStaticObjectPosition(BackRight) hr 0 0.5000 0.0000 0.8660
+    GetStaticObjectPosition(TopFrontLeft) hr 0x8889010b 0.0000 0.0000 0.0000
+    GetStaticObjectPosition(TopFrontRight) hr 0x8889010b 0.0000 0.0000 0.0000
+    GetStaticObjectPosition(TopBackLeft) hr 0x8889010b 0.0000 0.0000 0.0000
+    GetStaticObjectPosition(TopBackRight) hr 0x8889010b 0.0000 0.0000 0.0000
+    GetStaticObjectPosition(BottomFrontLeft) hr 0x8889010b 0.0000 0.0000 0.0000
+    GetStaticObjectPosition(BackCenter) hr 0x8889010b 0.0000 0.0000 0.0000
+dyn8_TFL_auto                rc=0 [PROTON_SPATIAL_AUDIO_OBJECTS=128] dynamic 1ffe -0.5 0.70710678 -0.5 1 600
+    ActivateSpatialAudioStream hr 0
+    ActivateSpatialAudioObject(0x1) hr 0
+    levels: FL=-9.03 | sum=-9.03 dBFS active=600 ms
+dyn8_up_auto                 rc=0 [PROTON_SPATIAL_AUDIO_OBJECTS=128] dynamic 1ffe 0 1 0 1 600
+    ActivateSpatialAudioStream hr 0
+    ActivateSpatialAudioObject(0x1) hr 0
+    levels: FL=-15.05 FR=-15.05 RL=-15.05 RR=-15.05 | sum=-9.03 dBFS active=600 ms
+dyn8_SL_auto                 rc=0 [PROTON_SPATIAL_AUDIO_OBJECTS=128] dynamic 1ffe -1 0 0 1 600
+    ActivateSpatialAudioStream hr 0
+    ActivateSpatialAudioObject(0x1) hr 0
+    levels: SL=-9.03 | sum=-9.03 dBFS active=605 ms
+st8_TopFrontLeft_auto        rc=0 [PROTON_SPATIAL_AUDIO_OBJECTS=128] static 1ffe 200 600
+    ActivateSpatialAudioStream hr 0
+    ActivateSpatialAudioObject(0x200) hr 0
+    levels: FL=-9.03 | sum=-9.03 dBFS active=573 ms
+dyn8_TFL_forced              rc=0 [PROTON_SPATIAL_AUDIO_OBJECTS=128 PROTON_SPATIAL_AUDIO_BED=7.1.4] dynamic 1ffe -0.5 0.70710678 -0.5 1 600
+    ActivateSpatialAudioStream hr 0
+    ActivateSpatialAudioObject(0x1) hr 0
+    levels: SILENT (0 active frames of 130304)
+dyn8_SL_forced               rc=0 [PROTON_SPATIAL_AUDIO_OBJECTS=128 PROTON_SPATIAL_AUDIO_BED=7.1.4] dynamic 1ffe -1 0 0 1 600
+    ActivateSpatialAudioStream hr 0
+    ActivateSpatialAudioObject(0x1) hr 0
+    levels: SL=-9.03 | sum=-9.03 dBFS active=552 ms
+st8_TopFrontLeft_forced      rc=0 [PROTON_SPATIAL_AUDIO_OBJECTS=128 PROTON_SPATIAL_AUDIO_BED=7.1.4] static 1ffe 200 600
+    ActivateSpatialAudioStream hr 0
+    ActivateSpatialAudioObject(0x200) hr 0
+    levels: SILENT (0 active frames of 124672)
+st8_TopFrontLeft_off         rc=0 [] static 1ffe 200 600
+    ActivateSpatialAudioStream hr 0
+    ActivateSpatialAudioObject(0x200) hr 0
+    levels: SILENT (0 active frames of 126976)
+st8_SideLeft_off             rc=0 [] static 1ffe 20 600
+    ActivateSpatialAudioStream hr 0
+    ActivateSpatialAudioObject(0x20) hr 0
+    levels: RL=-9.03 | sum=-9.03 dBFS active=600 ms

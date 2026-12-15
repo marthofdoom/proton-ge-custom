@@ -1,0 +1,11 @@
+# 7.1 device: what happens to heights
+info8 PROTON_SPATIAL_AUDIO_OBJECTS=128 -- info
+dyn8_TFL_auto PROTON_SPATIAL_AUDIO_OBJECTS=128 -- dynamic 1ffe -0.5 0.70710678 -0.5 1 600
+dyn8_up_auto PROTON_SPATIAL_AUDIO_OBJECTS=128 -- dynamic 1ffe 0 1 0 1 600
+dyn8_SL_auto PROTON_SPATIAL_AUDIO_OBJECTS=128 -- dynamic 1ffe -1 0 0 1 600
+st8_TopFrontLeft_auto PROTON_SPATIAL_AUDIO_OBJECTS=128 -- static 1ffe 200 600
+dyn8_TFL_forced PROTON_SPATIAL_AUDIO_OBJECTS=128 PROTON_SPATIAL_AUDIO_BED=7.1.4 -- dynamic 1ffe -0.5 0.70710678 -0.5 1 600
+dyn8_SL_forced PROTON_SPATIAL_AUDIO_OBJECTS=128 PROTON_SPATIAL_AUDIO_BED=7.1.4 -- dynamic 1ffe -1 0 0 1 600
+st8_TopFrontLeft_forced PROTON_SPATIAL_AUDIO_OBJECTS=128 PROTON_SPATIAL_AUDIO_BED=7.1.4 -- static 1ffe 200 600
+st8_TopFrontLeft_off -- static 1ffe 200 600
+st8_SideLeft_off -- static 1ffe 20 600

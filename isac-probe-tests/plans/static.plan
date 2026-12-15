@@ -1,0 +1,13 @@
+# static beds: one object plays the tone; expected channel in the name
+st71_SideLeft -- static 1fe 20 600
+st71_BackLeft -- static 1fe 80 600
+st71_SideRight -- static 1fe 40 600
+st71_BackRight -- static 1fe 100 600
+st51side_SideLeft -- static 7e 20 600
+st_BackCenter -- static 2019e 20000 600
+st_BackCenter_only71 -- static 201fe 20000 600
+st714_TopBackLeft -- static 1ffe 800 600
+st8144_BottomFrontLeft -- static 3fffe 2000 600
+st8144_BottomBackRight -- static 3fffe 10000 600
+st_eos_240 -- eos 240
+st_eos_0 -- eos 0

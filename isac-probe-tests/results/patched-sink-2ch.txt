@@ -1,0 +1,13 @@
+== wine: wine-11.0 (Staging)  mmdevapi.dll: 9c8f3cfc7247 (mmdevapi-patched.dll)  sink: 2 ch [FL,FR]
+dyn2_FL                      rc=0 [PROTON_SPATIAL_AUDIO_OBJECTS=128] dynamic 1ffe -0.5 0 -0.8660254 1 600
+    ActivateSpatialAudioStream hr 0
+    ActivateSpatialAudioObject(0x1) hr 0
+    levels: FL=-9.03 | sum=-9.03 dBFS active=520 ms
+dyn2_SR                      rc=0 [PROTON_SPATIAL_AUDIO_OBJECTS=128] dynamic 1ffe 1 0 0 1 600
+    ActivateSpatialAudioStream hr 0
+    ActivateSpatialAudioObject(0x1) hr 0
+    levels: FR=-12.04 | sum=-12.04 dBFS active=595 ms
+dyn2_up                      rc=0 [PROTON_SPATIAL_AUDIO_OBJECTS=128] dynamic 1ffe 0 1 0 1 600
+    ActivateSpatialAudioStream hr 0
+    ActivateSpatialAudioObject(0x1) hr 0
+    levels: FL=-10.41 FR=-10.41 | sum=-7.40 dBFS active=600 ms

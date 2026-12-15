@@ -1,0 +1,40 @@
+== baseline, 2-ch sink
+wt_capture               6033 tests executed (217 marked as todo, 0 as flaky, 0 failures), 0 skipped.
+wt_dependency            11 tests executed (0 marked as todo, 0 as flaky, 0 failures), 0 skipped.
+wt_mmdevenum             72 tests executed (0 marked as todo, 0 as flaky, 0 failures), 0 skipped.
+wt_propstore             77 tests executed (0 marked as todo, 0 as flaky, 4 failures), 0 skipped.
+wt_render_on             4284 tests executed (175 marked as todo, 0 as flaky, 0 failures), 1 skipped.
+wt_render                4284 tests executed (175 marked as todo, 0 as flaky, 0 failures), 1 skipped.
+wt_spatialaudio_on_1     482 tests executed (2 marked as todo, 0 as flaky, 0 failures), 1 skipped.
+wt_spatialaudio_on       482 tests executed (2 marked as todo, 0 as flaky, 0 failures), 1 skipped.
+wt_spatialaudio          482 tests executed (2 marked as todo, 0 as flaky, 0 failures), 1 skipped.
+== baseline, 12-ch sink
+wt_capture               6047 tests executed (217 marked as todo, 0 as flaky, 0 failures), 0 skipped.
+wt_dependency            11 tests executed (0 marked as todo, 0 as flaky, 0 failures), 0 skipped.
+wt_mmdevenum             72 tests executed (0 marked as todo, 0 as flaky, 0 failures), 0 skipped.
+wt_propstore             77 tests executed (0 marked as todo, 0 as flaky, 4 failures), 0 skipped.
+wt_render_on             4248 tests executed (175 marked as todo, 0 as flaky, 2 failures), 1 skipped.
+wt_render                4248 tests executed (175 marked as todo, 0 as flaky, 2 failures), 1 skipped.
+wt_spatialaudio_on_1     482 tests executed (2 marked as todo, 0 as flaky, 0 failures), 1 skipped.
+wt_spatialaudio_on       482 tests executed (2 marked as todo, 0 as flaky, 0 failures), 1 skipped.
+wt_spatialaudio          482 tests executed (2 marked as todo, 0 as flaky, 0 failures), 1 skipped.
+== patched, 2-ch sink
+wt_capture               6026 tests executed (217 marked as todo, 0 as flaky, 0 failures), 0 skipped.
+wt_dependency            11 tests executed (0 marked as todo, 0 as flaky, 0 failures), 0 skipped.
+wt_mmdevenum             72 tests executed (0 marked as todo, 0 as flaky, 0 failures), 0 skipped.
+wt_propstore             77 tests executed (0 marked as todo, 0 as flaky, 4 failures), 0 skipped.
+wt_render_on             4284 tests executed (175 marked as todo, 0 as flaky, 0 failures), 1 skipped.
+wt_render                4284 tests executed (175 marked as todo, 0 as flaky, 0 failures), 1 skipped.
+wt_spatialaudio_on_1     518 tests executed (2 marked as todo, 0 as flaky, 0 failures), 0 skipped.
+wt_spatialaudio_on       519 tests executed (2 marked as todo, 0 as flaky, 0 failures), 0 skipped.
+wt_spatialaudio          482 tests executed (2 marked as todo, 0 as flaky, 0 failures), 1 skipped.
+== patched, 12-ch sink
+wt_capture               6040 tests executed (217 marked as todo, 0 as flaky, 0 failures), 0 skipped.
+wt_dependency            11 tests executed (0 marked as todo, 0 as flaky, 0 failures), 0 skipped.
+wt_mmdevenum             72 tests executed (0 marked as todo, 0 as flaky, 0 failures), 0 skipped.
+wt_propstore             77 tests executed (0 marked as todo, 0 as flaky, 4 failures), 0 skipped.
+wt_render_on             4248 tests executed (175 marked as todo, 0 as flaky, 2 failures), 1 skipped.
+wt_render                4248 tests executed (175 marked as todo, 0 as flaky, 2 failures), 1 skipped.
+wt_spatialaudio_on_1     518 tests executed (2 marked as todo, 0 as flaky, 0 failures), 0 skipped.
+wt_spatialaudio_on       519 tests executed (2 marked as todo, 0 as flaky, 0 failures), 0 skipped.
+wt_spatialaudio          482 tests executed (2 marked as todo, 0 as flaky, 0 failures), 1 skipped.

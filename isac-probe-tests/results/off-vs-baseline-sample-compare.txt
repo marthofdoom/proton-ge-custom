@@ -1,0 +1,14 @@
+# baseline mmdevapi.dll vs patched mmdevapi.dll without PROTON_SPATIAL_AUDIO_OBJECTS, same static.plan, 12-channel sink.
+# All-zero frames are removed before comparing (an underrun on the loaded host inserts a gap of zeros).
+st51side_SideLeft          IDENTICAL: 28799 frames x 12 channels, bit for bit (zero frames inside: 0 / 32) (retry 1; the first capture lost whole quanta to xruns under host load)
+st714_TopBackLeft          IDENTICAL: 28799 frames x 12 channels, bit for bit (zero frames inside: 0 / 0)
+st71_BackLeft              IDENTICAL: 28799 frames x 12 channels, bit for bit (zero frames inside: 0 / 0)
+st71_BackRight             IDENTICAL: 28799 frames x 12 channels, bit for bit (zero frames inside: 0 / 0) (retry 2; the first capture lost whole quanta to xruns under host load)
+st71_SideLeft              IDENTICAL: 28799 frames x 12 channels, bit for bit (zero frames inside: 0 / 0)
+st71_SideRight             IDENTICAL: 28799 frames x 12 channels, bit for bit (zero frames inside: 32 / 0) (retry 1; the first capture lost whole quanta to xruns under host load)
+st8144_BottomBackRight     IDENTICAL: 28799 frames x 12 channels, bit for bit (zero frames inside: 0 / 0)
+st8144_BottomFrontLeft     IDENTICAL: 28799 frames x 12 channels, bit for bit (zero frames inside: 0 / 0)
+st_BackCenter_only71       IDENTICAL: 28799 frames x 12 channels, bit for bit (zero frames inside: 0 / 0)
+st_BackCenter              IDENTICAL: 28799 frames x 12 channels, bit for bit (zero frames inside: 0 / 0) (retry 1; the first capture lost whole quanta to xruns under host load)
+st_eos_0                   IDENTICAL: 13919 frames x 12 channels, bit for bit (zero frames inside: 0 / 0)
+st_eos_240                 IDENTICAL: 13919 frames x 12 channels, bit for bit (zero frames inside: 0 / 0)

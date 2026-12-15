@@ -1,0 +1,51 @@
+== wine: wine-11.0 (Staging)  mmdevapi.dll: 9c8f3cfc7247 (mmdevapi-patched.dll)  sink: 12 ch [FL,FR,FC,LFE,RL,RR,SL,SR,TFL,TFR,TRL,TRR]
+st71_SideLeft                rc=0 [] static 1fe 20 600
+    ActivateSpatialAudioStream hr 0
+    ActivateSpatialAudioObject(0x20) hr 0
+    levels: RL=-9.03 | sum=-9.03 dBFS active=600 ms
+st71_BackLeft                rc=0 [] static 1fe 80 600
+    ActivateSpatialAudioStream hr 0
+    ActivateSpatialAudioObject(0x80) hr 0
+    levels: SL=-9.03 | sum=-9.03 dBFS active=600 ms
+st71_SideRight               rc=0 [] static 1fe 40 600
+    ActivateSpatialAudioStream hr 0
+    ActivateSpatialAudioObject(0x40) hr 0
+    levels: RR=-9.03 | sum=-9.03 dBFS active=600 ms
+st71_BackRight               rc=0 [] static 1fe 100 600
+    ActivateSpatialAudioStream hr 0
+    ActivateSpatialAudioObject(0x100) hr 0
+    levels: SR=-9.03 | sum=-9.03 dBFS active=600 ms
+st51side_SideLeft            rc=0 [] static 7e 20 600
+    ActivateSpatialAudioStream hr 0
+    ActivateSpatialAudioObject(0x20) hr 0
+    levels: SL=-9.03 | sum=-9.03 dBFS active=600 ms
+st_BackCenter                rc=0 [] static 2019e 20000 600
+    ActivateSpatialAudioStream hr 0
+    ActivateSpatialAudioObject(0x20000) hr 0
+    levels: FL=-9.03 | sum=-9.03 dBFS active=600 ms
+st_BackCenter_only71         rc=0 [] static 201fe 20000 600
+    ActivateSpatialAudioStream hr 0
+    ActivateSpatialAudioObject(0x20000) hr 0
+    levels: FL=-9.03 | sum=-9.03 dBFS active=600 ms
+st714_TopBackLeft            rc=0 [] static 1ffe 800 600
+    ActivateSpatialAudioStream hr 0
+    ActivateSpatialAudioObject(0x800) hr 0
+    levels: TRL=-9.03 | sum=-9.03 dBFS active=579 ms
+st8144_BottomFrontLeft       rc=0 [] static 3fffe 2000 600
+    ActivateSpatialAudioStream hr 0
+    ActivateSpatialAudioObject(0x2000) hr 0
+    levels: TRR=-9.03 | sum=-9.03 dBFS active=600 ms
+st8144_BottomBackRight       rc=0 [] static 3fffe 10000 600
+    ActivateSpatialAudioStream hr 0
+    ActivateSpatialAudioObject(0x10000) hr 0
+    levels: FL=-9.03 | sum=-9.03 dBFS active=600 ms
+st_eos_240                   rc=0 [] eos 240
+    ActivateSpatialAudioStream hr 0
+    ActivateSpatialAudioObject(0x2) hr 0
+    SetEndOfStream(240) hr 0, pass of 480 frames
+    levels: FL=-9.03 | sum=-9.03 dBFS active=290 ms
+st_eos_0                     rc=0 [] eos 0
+    ActivateSpatialAudioStream hr 0
+    ActivateSpatialAudioObject(0x2) hr 0
+    SetEndOfStream(0) hr 0, pass of 480 frames
+    levels: FL=-9.03 | sum=-9.03 dBFS active=290 ms

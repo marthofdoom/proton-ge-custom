@@ -1,0 +1,32 @@
+== wine: wine-11.0 (Staging)  mmdevapi.dll: e3f1d2cffbed (mmdevapi-baseline.dll)  sink: 12 ch [FL,FR,FC,LFE,RL,RR,SL,SR,TFL,TFR,TRL,TRR]
+dyn_off                      rc=1 [] dynamic 1ffe 1 0 0 1 300
+    ActivateSpatialAudioStream hr 0
+    ActivateSpatialAudioObject(0x1) hr 0x88890103
+    levels: SILENT (0 active frames of 68608)
+info_off                     rc=0 [] info
+    GetMaxDynamicObjectCount hr 0 count 0
+    GetNativeStaticObjectTypeMask hr 0x80004001 mask 0
+    IsSpatialAudioStreamAvailable(ISpatialAudioObjectRenderStream) hr 0x80004001
+    IsSpatialAudioStreamAvailable(IAudioClient) hr 0x80004001
+    GetStaticObjectPosition(FrontLeft) hr 0x80004001 0.0000 0.0000 0.0000
+    GetStaticObjectPosition(FrontRight) hr 0x80004001 0.0000 0.0000 0.0000
+    GetStaticObjectPosition(FrontCenter) hr 0x80004001 0.0000 0.0000 0.0000
+    GetStaticObjectPosition(LowFrequency) hr 0x80004001 0.0000 0.0000 0.0000
+    GetStaticObjectPosition(SideLeft) hr 0x80004001 0.0000 0.0000 0.0000
+    GetStaticObjectPosition(SideRight) hr 0x80004001 0.0000 0.0000 0.0000
+    GetStaticObjectPosition(BackLeft) hr 0x80004001 0.0000 0.0000 0.0000
+    GetStaticObjectPosition(BackRight) hr 0x80004001 0.0000 0.0000 0.0000
+    GetStaticObjectPosition(TopFrontLeft) hr 0x80004001 0.0000 0.0000 0.0000
+    GetStaticObjectPosition(TopFrontRight) hr 0x80004001 0.0000 0.0000 0.0000
+    GetStaticObjectPosition(TopBackLeft) hr 0x80004001 0.0000 0.0000 0.0000
+    GetStaticObjectPosition(TopBackRight) hr 0x80004001 0.0000 0.0000 0.0000
+    GetStaticObjectPosition(BottomFrontLeft) hr 0x80004001 0.0000 0.0000 0.0000
+    GetStaticObjectPosition(BackCenter) hr 0x80004001 0.0000 0.0000 0.0000
+api_off                      rc=0 [] api
+    max dynamic objects 0
+    PASS off: static only stream hr 0
+    PASS off: dynamic activation hr 0x88890103
+    PASS off: available hr 0 count 0
+    PASS off: static activation hr 0
+    PASS off: SetVolume hr 0x80004001
+    PASS off: SetPosition hr 0x80004001

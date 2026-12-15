@@ -1,0 +1,9 @@
+wt_spatialaudio -- spatialaudio
+wt_spatialaudio_on PROTON_SPATIAL_AUDIO_OBJECTS=128 -- spatialaudio
+wt_spatialaudio_on_1 PROTON_SPATIAL_AUDIO_OBJECTS=1 -- spatialaudio
+wt_render -- render
+wt_render_on PROTON_SPATIAL_AUDIO_OBJECTS=128 -- render
+wt_mmdevenum -- mmdevenum
+wt_capture -- capture
+wt_propstore -- propstore
+wt_dependency -- dependency

@@ -1,0 +1,902 @@
+== wine: wine-11.0 (Staging)  mmdevapi.dll: e3f1d2cffbed (mmdevapi-baseline.dll)  sink: 12 ch [FL,FR,FC,LFE,RL,RR,SL,SR,TFL,TFR,TRL,TRR]
+wt_spatialaudio              rc=0 [] spatialaudio
+    spatialaudio.c:76: Test marked todo: Got 0x80070057.
+    spatialaudio.c:486: Test marked todo: got 0x8889000b.
+    spatialaudio.c:569: Tests skipped: Dynamic spatial audio objects are not available.
+    0020:spatialaudio: 482 tests executed (2 marked as todo, 0 as flaky, 0 failures), 1 skipped.
+    levels: SILENT (0 active frames of 80896)
+wt_spatialaudio_on           rc=0 [PROTON_SPATIAL_AUDIO_OBJECTS=128] spatialaudio
+    spatialaudio.c:76: Test marked todo: Got 0x80070057.
+    spatialaudio.c:486: Test marked todo: got 0x8889000b.
+    spatialaudio.c:569: Tests skipped: Dynamic spatial audio objects are not available.
+    0020:spatialaudio: 482 tests executed (2 marked as todo, 0 as flaky, 0 failures), 1 skipped.
+    levels: SILENT (0 active frames of 81152)
+wt_spatialaudio_on_1         rc=0 [PROTON_SPATIAL_AUDIO_OBJECTS=1] spatialaudio
+    spatialaudio.c:76: Test marked todo: Got 0x80070057.
+    spatialaudio.c:486: Test marked todo: got 0x8889000b.
+    spatialaudio.c:569: Tests skipped: Dynamic spatial audio objects are not available.
+    0020:spatialaudio: 482 tests executed (2 marked as todo, 0 as flaky, 0 failures), 1 skipped.
+    levels: SILENT (0 active frames of 81152)
+wt_render                    rc=2 [] render
+    render.c:222: Returned periods: 10.0000 ms 2.6666 ms
+    render.c:234: pwfx: 00000000002A1CC0
+    render.c:235: Tag: fffe
+    render.c:236: bits: 32
+    render.c:237: chan: 12
+    render.c:238: rate: 48000
+    render.c:239: align: 48
+    render.c:240: extra: 22
+    render.c:245: Res: 32
+    render.c:246: Mask: 2d63f
+    render.c:247: Alg: FLOAT
+    render.c:412: Initialize(duration=0) GetBufferSize is 1440
+    render.c:450: Test failed: IsFormatSupported(dwChannelMask = 0) call returns 00000001
+    render.c:457: Test failed: Initialize(dwChannelMask = 0) returns 88890008
+    render.c:482: Returned latency: 20.0000 ms
+    render.c:767: Test marked todo: IAudioClient_GetService(IID_IAudioClockAdjustment) returned 00000000
+    render.c:1176: Testing shared mode
+    render.c:1208: Latency: 20.0000 ms
+    render.c:1228: BufferSize 24000 estimated fragment 480 x 50 = 24000
+    render.c:1253: Clock Frequency 2304000
+    render.c:1282: data at 0000000000C10000
+    render.c:1333: padding 14400 past sleep #2
+    render.c:1352: padding 14400 position 460800 past stop #2
+    render.c:1386: data at 0000000000C10000
+    render.c:1410: position 230400 past 100ms sleep #3
+    render.c:1416: Tests skipped: Rerun with WINETEST_DEBUG=2 for GetPosition tests.
+    render.c:1430: padding 19200 position 230400 past stop #3
+    render.c:1459: data at 0000000000C10000 for prefill 22500
+    render.c:1491: hpctime 350 after 350ms
+    render.c:1510: hpctime 450 pcpos 451
+    render.c:1515: padding 900 position 1036800/21600 slept 450ms iteration 0
+    render.c:1545: data at 0000000000D17AC0
+    render.c:1510: hpctime 551 pcpos 551
+    render.c:1515: padding 18600 position 1267200/26400 slept 550ms iteration 1
+    render.c:1550: data at 00000000003F0000 (small 5400)
+    render.c:1510: hpctime 651 pcpos 652
+    render.c:1515: padding 19200 position 1497600/31200 slept 650ms iteration 2
+    render.c:1550: data at 0000000000C2C200 (small 4800)
+    render.c:1510: hpctime 752 pcpos 752
+    render.c:1515: padding 19200 position 1728000/36000 slept 750ms iteration 3
+    render.c:1550: data at 0000000000C64600 (small 4800)
+    render.c:1510: hpctime 852 pcpos 852
+    render.c:1515: padding 19200 position 1958400/40800 slept 850ms iteration 4
+    render.c:1550: data at 0000000000C9CA00 (small 4800)
+    render.c:1510: hpctime 952 pcpos 953
+    render.c:1515: padding 19200 position 2188800/45600 slept 950ms iteration 5
+    render.c:1550: data at 0000000000CD4E00 (small 4800)
+    render.c:1510: hpctime 1053 pcpos 1053
+    render.c:1515: padding 19200 position 2419200/50400 slept 1050ms iteration 6
+    render.c:1550: data at 0000000000D0D200 (small 4800)
+    render.c:1510: hpctime 1153 pcpos 1153
+    render.c:1515: padding 19200 position 2649600/55200 slept 1150ms iteration 7
+    render.c:1550: data at 0000000000D45600 (small 4800)
+    render.c:1510: hpctime 1253 pcpos 1253
+    render.c:1515: padding 19200 position 2880000/60000 slept 1250ms iteration 8
+    render.c:1550: data at 0000000000D7DA00 (small 4800)
+    render.c:1566: position 2880000
+    render.c:1575: position 4032000 past underrun, 0 padding left, 84000 frames written
+    render.c:1597: hpctime 2254 after underrun
+    render.c:1188: Testing exclusive mode at 48000
+    render.c:2600: Should play 1000ms continuous tone with fragment size 480.
+    render.c:2655: Released 48000=100x480 -480 frames at 48000 worth 990ms in 1007ms
+    render.c:2600: Should play 1000ms continuous tone with fragment size 480.
+    render.c:2655: Released 48000=100x480 -480 frames at 48000 worth 990ms in 991ms
+    render.c:2600: Should play 1000ms continuous tone with fragment size 480.
+    render.c:2655: Released 48000=100x480 -480 frames at 48000 worth 990ms in 991ms
+    render.c:2758: got range: [-100.000000,0.000000]/1.000000
+    render.c:686: Test marked todo: Initialize(exclus.,  P8000x 8x1, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P8000x16x1, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P8000x32x1, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  F8000x32x1, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P8000x 8x2, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P8000x16x2, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P8000x32x2, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  F8000x32x2, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P8000x 8x8, AUTOCONVERTPCM) returns 88890008
+    render.c:686: Test marked todo: Initialize(exclus.,  P8000x16x8, AUTOCONVERTPCM) returns 88890008
+    render.c:686: Test marked todo: Initialize(exclus.,  P8000x32x8, AUTOCONVERTPCM) returns 88890008
+    render.c:686: Test marked todo: Initialize(exclus.,  F8000x32x8, AUTOCONVERTPCM) returns 88890008
+    render.c:686: Test marked todo: Initialize(exclus.,  P16000x 8x1, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P16000x16x1, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P16000x32x1, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  F16000x32x1, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P16000x 8x2, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P16000x16x2, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P16000x32x2, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  F16000x32x2, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P16000x 8x8, AUTOCONVERTPCM) returns 88890008
+    render.c:686: Test marked todo: Initialize(exclus.,  P16000x16x8, AUTOCONVERTPCM) returns 88890008
+    render.c:686: Test marked todo: Initialize(exclus.,  P16000x32x8, AUTOCONVERTPCM) returns 88890008
+    render.c:686: Test marked todo: Initialize(exclus.,  F16000x32x8, AUTOCONVERTPCM) returns 88890008
+    render.c:686: Test marked todo: Initialize(exclus.,  P22050x 8x1, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P22050x16x1, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P22050x32x1, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  F22050x32x1, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P22050x 8x2, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P22050x16x2, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P22050x32x2, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  F22050x32x2, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P22050x 8x8, AUTOCONVERTPCM) returns 88890008
+    render.c:686: Test marked todo: Initialize(exclus.,  P22050x16x8, AUTOCONVERTPCM) returns 88890008
+    render.c:686: Test marked todo: Initialize(exclus.,  P22050x32x8, AUTOCONVERTPCM) returns 88890008
+    render.c:686: Test marked todo: Initialize(exclus.,  F22050x32x8, AUTOCONVERTPCM) returns 88890008
+    render.c:686: Test marked todo: Initialize(exclus.,  P44100x 8x1, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P44100x16x1, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P44100x32x1, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  F44100x32x1, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P44100x 8x2, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P44100x16x2, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Line has been silenced after 42 occurrences
+    render.c:583: IsSupported(shared , P8000x 8x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P8000x 8x1) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P8000x 8x1, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P8000x16x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P8000x16x1) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P8000x16x1, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P8000x32x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P8000x32x1) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P8000x32x1, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , F8000x32x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, F8000x32x1) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  F8000x32x1, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P8000x 8x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P8000x 8x2) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P8000x 8x2, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P8000x16x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P8000x16x2) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P8000x16x2, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P8000x32x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P8000x32x2) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P8000x32x2, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , F8000x32x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, F8000x32x2) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  F8000x32x2, RATEADJUST) returns 00000000, expected 88890008
+    render.c:623: Test marked todo: Initialize(shared,  P8000x 8x8) returns 88890008, expected 80070057
+    render.c:654: Test marked todo: Initialize(shared,  P8000x 8x8, RATEADJUST) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  P8000x 8x8, AUTOCONVERTPCM) returns 88890008
+    render.c:623: Test marked todo: Initialize(shared,  P8000x16x8) returns 88890008, expected 80070057
+    render.c:654: Test marked todo: Initialize(shared,  P8000x16x8, RATEADJUST) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  P8000x16x8, AUTOCONVERTPCM) returns 88890008
+    render.c:623: Test marked todo: Initialize(shared,  P8000x32x8) returns 88890008, expected 80070057
+    render.c:654: Test marked todo: Initialize(shared,  P8000x32x8, RATEADJUST) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  P8000x32x8, AUTOCONVERTPCM) returns 88890008
+    render.c:623: Test marked todo: Initialize(shared,  F8000x32x8) returns 88890008, expected 80070057
+    render.c:654: Test marked todo: Initialize(shared,  F8000x32x8, RATEADJUST) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  F8000x32x8, AUTOCONVERTPCM) returns 88890008
+    render.c:583: IsSupported(shared , P16000x 8x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P16000x 8x1) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P16000x 8x1, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P16000x16x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P16000x16x1) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P16000x16x1, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P16000x32x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P16000x32x1) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P16000x32x1, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , F16000x32x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, F16000x32x1) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  F16000x32x1, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P16000x 8x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P16000x 8x2) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P16000x 8x2, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P16000x16x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P16000x16x2) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P16000x16x2, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P16000x32x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P16000x32x2) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P16000x32x2, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , F16000x32x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, F16000x32x2) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  F16000x32x2, RATEADJUST) returns 00000000, expected 88890008
+    render.c:623: Test marked todo: Initialize(shared,  P16000x 8x8) returns 88890008, expected 80070057
+    render.c:654: Test marked todo: Initialize(shared,  P16000x 8x8, RATEADJUST) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  P16000x 8x8, AUTOCONVERTPCM) returns 88890008
+    render.c:623: Test marked todo: Initialize(shared,  P16000x16x8) returns 88890008, expected 80070057
+    render.c:654: Test marked todo: Initialize(shared,  P16000x16x8, RATEADJUST) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  P16000x16x8, AUTOCONVERTPCM) returns 88890008
+    render.c:623: Test marked todo: Initialize(shared,  P16000x32x8) returns 88890008, expected 80070057
+    render.c:654: Test marked todo: Initialize(shared,  P16000x32x8, RATEADJUST) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  P16000x32x8, AUTOCONVERTPCM) returns 88890008
+    render.c:623: Test marked todo: Initialize(shared,  F16000x32x8) returns 88890008, expected 80070057
+    render.c:654: Test marked todo: Initialize(shared,  F16000x32x8, RATEADJUST) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  F16000x32x8, AUTOCONVERTPCM) returns 88890008
+    render.c:583: IsSupported(shared , P22050x 8x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P22050x 8x1) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P22050x 8x1, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P22050x16x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P22050x16x1) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P22050x16x1, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P22050x32x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P22050x32x1) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P22050x32x1, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , F22050x32x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, F22050x32x1) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  F22050x32x1, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P22050x 8x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P22050x 8x2) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P22050x 8x2, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P22050x16x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P22050x16x2) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P22050x16x2, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P22050x32x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P22050x32x2) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P22050x32x2, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , F22050x32x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, F22050x32x2) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  F22050x32x2, RATEADJUST) returns 00000000, expected 88890008
+    render.c:623: Test marked todo: Initialize(shared,  P22050x 8x8) returns 88890008, expected 80070057
+    render.c:654: Test marked todo: Initialize(shared,  P22050x 8x8, RATEADJUST) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  P22050x 8x8, AUTOCONVERTPCM) returns 88890008
+    render.c:623: Test marked todo: Initialize(shared,  P22050x16x8) returns 88890008, expected 80070057
+    render.c:654: Test marked todo: Initialize(shared,  P22050x16x8, RATEADJUST) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  P22050x16x8, AUTOCONVERTPCM) returns 88890008
+    render.c:623: Test marked todo: Initialize(shared,  P22050x32x8) returns 88890008, expected 80070057
+    render.c:654: Test marked todo: Initialize(shared,  P22050x32x8, RATEADJUST) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  P22050x32x8, AUTOCONVERTPCM) returns 88890008
+    render.c:623: Test marked todo: Initialize(shared,  F22050x32x8) returns 88890008, expected 80070057
+    render.c:654: Test marked todo: Initialize(shared,  F22050x32x8, RATEADJUST) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  F22050x32x8, AUTOCONVERTPCM) returns 88890008
+    render.c:583: IsSupported(shared , P44100x 8x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P44100x 8x1) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P44100x 8x1, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P44100x16x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P44100x16x1) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P44100x16x1, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P44100x32x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P44100x32x1) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P44100x32x1, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , F44100x32x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, F44100x32x1) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  F44100x32x1, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P44100x 8x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P44100x 8x2) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P44100x 8x2, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P44100x16x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P44100x16x2) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P44100x16x2, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P44100x32x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P44100x32x2) returns 00000000, expected 00000001
+    render.c:654: Line has been silenced after 42 occurrences
+    render.c:583: IsSupported(shared , F44100x32x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, F44100x32x2) returns 00000000, expected 00000001
+    render.c:623: Test marked todo: Initialize(shared,  P44100x 8x8) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  P44100x 8x8, AUTOCONVERTPCM) returns 88890008
+    render.c:623: Test marked todo: Initialize(shared,  P44100x16x8) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  P44100x16x8, AUTOCONVERTPCM) returns 88890008
+    render.c:623: Test marked todo: Initialize(shared,  P44100x32x8) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  P44100x32x8, AUTOCONVERTPCM) returns 88890008
+    render.c:623: Test marked todo: Initialize(shared,  F44100x32x8) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  F44100x32x8, AUTOCONVERTPCM) returns 88890008
+    render.c:583: IsSupported(shared , P48000x 8x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P48000x 8x1) returns 00000000, expected 00000001
+    render.c:583: IsSupported(shared , P48000x16x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P48000x16x1) returns 00000000, expected 00000001
+    render.c:583: IsSupported(shared , P48000x32x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P48000x32x1) returns 00000000, expected 00000001
+    render.c:583: IsSupported(shared , F48000x32x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, F48000x32x1) returns 00000000, expected 00000001
+    render.c:583: IsSupported(shared , P48000x 8x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P48000x 8x2) returns 00000000, expected 00000001
+    render.c:583: IsSupported(shared , P48000x16x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P48000x16x2) returns 00000000, expected 00000001
+    render.c:583: IsSupported(shared , P48000x32x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P48000x32x2) returns 00000000, expected 00000001
+    render.c:583: IsSupported(shared , F48000x32x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, F48000x32x2) returns 00000000, expected 00000001
+    render.c:623: Test marked todo: Initialize(shared,  P48000x 8x8) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  P48000x 8x8, AUTOCONVERTPCM) returns 88890008
+    render.c:623: Test marked todo: Initialize(shared,  P48000x16x8) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  P48000x16x8, AUTOCONVERTPCM) returns 88890008
+    render.c:623: Test marked todo: Initialize(shared,  P48000x32x8) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  P48000x32x8, AUTOCONVERTPCM) returns 88890008
+    render.c:623: Test marked todo: Initialize(shared,  F48000x32x8) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  F48000x32x8, AUTOCONVERTPCM) returns 88890008
+    render.c:583: IsSupported(shared , P96000x 8x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P96000x 8x1) returns 00000000, expected 00000001
+    render.c:583: IsSupported(shared , P96000x16x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P96000x16x1) returns 00000000, expected 00000001
+    render.c:583: Line has been silenced after 42 occurrences
+    render.c:594: Line has been silenced after 42 occurrences
+    render.c:623: Test marked todo: Initialize(shared,  P96000x 8x8) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  P96000x 8x8, AUTOCONVERTPCM) returns 88890008
+    render.c:623: Test marked todo: Initialize(shared,  P96000x16x8) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  P96000x16x8, AUTOCONVERTPCM) returns 88890008
+    render.c:623: Test marked todo: Initialize(shared,  P96000x32x8) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  P96000x32x8, AUTOCONVERTPCM) returns 88890008
+    render.c:623: Test marked todo: Initialize(shared,  F96000x32x8) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  F96000x32x8, AUTOCONVERTPCM) returns 88890008
+    0020:render: Silenced 282 todos, 0 skips and 78 traces.
+    0020:render: 4248 tests executed (175 marked as todo, 0 as flaky, 2 failures), 1 skipped.
+    levels: SILENT (0 active frames of 416512)
+wt_render_on                 rc=2 [PROTON_SPATIAL_AUDIO_OBJECTS=128] render
+    render.c:222: Returned periods: 10.0000 ms 2.6666 ms
+    render.c:234: pwfx: 00000000002A1D90
+    render.c:235: Tag: fffe
+    render.c:236: bits: 32
+    render.c:237: chan: 12
+    render.c:238: rate: 48000
+    render.c:239: align: 48
+    render.c:240: extra: 22
+    render.c:245: Res: 32
+    render.c:246: Mask: 2d63f
+    render.c:247: Alg: FLOAT
+    render.c:412: Initialize(duration=0) GetBufferSize is 1440
+    render.c:450: Test failed: IsFormatSupported(dwChannelMask = 0) call returns 00000001
+    render.c:457: Test failed: Initialize(dwChannelMask = 0) returns 88890008
+    render.c:482: Returned latency: 20.0000 ms
+    render.c:767: Test marked todo: IAudioClient_GetService(IID_IAudioClockAdjustment) returned 00000000
+    render.c:1176: Testing shared mode
+    render.c:1208: Latency: 20.0000 ms
+    render.c:1228: BufferSize 24000 estimated fragment 480 x 50 = 24000
+    render.c:1253: Clock Frequency 2304000
+    render.c:1282: data at 0000000000C10000
+    render.c:1333: padding 14400 past sleep #2
+    render.c:1352: padding 14400 position 460800 past stop #2
+    render.c:1386: data at 0000000000C10000
+    render.c:1410: position 230400 past 100ms sleep #3
+    render.c:1416: Tests skipped: Rerun with WINETEST_DEBUG=2 for GetPosition tests.
+    render.c:1430: padding 19200 position 230400 past stop #3
+    render.c:1459: data at 0000000000C10000 for prefill 22500
+    render.c:1491: hpctime 350 after 350ms
+    render.c:1510: hpctime 450 pcpos 451
+    render.c:1515: padding 900 position 1036800/21600 slept 450ms iteration 0
+    render.c:1545: data at 0000000000D17AC0
+    render.c:1510: hpctime 551 pcpos 552
+    render.c:1515: padding 18600 position 1267200/26400 slept 550ms iteration 1
+    render.c:1550: data at 00000000003F0000 (small 5400)
+    render.c:1510: hpctime 652 pcpos 652
+    render.c:1515: padding 19200 position 1497600/31200 slept 650ms iteration 2
+    render.c:1550: data at 0000000000C2C200 (small 4800)
+    render.c:1510: hpctime 752 pcpos 752
+    render.c:1515: padding 19200 position 1728000/36000 slept 750ms iteration 3
+    render.c:1550: data at 0000000000C64600 (small 4800)
+    render.c:1510: hpctime 852 pcpos 852
+    render.c:1515: padding 19200 position 1958400/40800 slept 850ms iteration 4
+    render.c:1550: data at 0000000000C9CA00 (small 4800)
+    render.c:1510: hpctime 952 pcpos 953
+    render.c:1515: padding 19200 position 2188800/45600 slept 950ms iteration 5
+    render.c:1550: data at 0000000000CD4E00 (small 4800)
+    render.c:1510: hpctime 1053 pcpos 1053
+    render.c:1515: padding 19200 position 2419200/50400 slept 1050ms iteration 6
+    render.c:1550: data at 0000000000D0D200 (small 4800)
+    render.c:1510: hpctime 1153 pcpos 1153
+    render.c:1515: padding 19200 position 2649600/55200 slept 1150ms iteration 7
+    render.c:1550: data at 0000000000D45600 (small 4800)
+    render.c:1510: hpctime 1253 pcpos 1253
+    render.c:1515: padding 19200 position 2880000/60000 slept 1250ms iteration 8
+    render.c:1550: data at 0000000000D7DA00 (small 4800)
+    render.c:1566: position 2880000
+    render.c:1575: position 4032000 past underrun, 0 padding left, 84000 frames written
+    render.c:1597: hpctime 2254 after underrun
+    render.c:1188: Testing exclusive mode at 48000
+    render.c:2600: Should play 1000ms continuous tone with fragment size 480.
+    render.c:2655: Released 48000=100x480 -480 frames at 48000 worth 990ms in 1007ms
+    render.c:2600: Should play 1000ms continuous tone with fragment size 480.
+    render.c:2655: Released 48000=100x480 -480 frames at 48000 worth 990ms in 992ms
+    render.c:2600: Should play 1000ms continuous tone with fragment size 480.
+    render.c:2655: Released 48000=100x480 -480 frames at 48000 worth 990ms in 991ms
+    render.c:2758: got range: [-100.000000,0.000000]/1.000000
+    render.c:686: Test marked todo: Initialize(exclus.,  P8000x 8x1, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P8000x16x1, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P8000x32x1, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  F8000x32x1, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P8000x 8x2, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P8000x16x2, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P8000x32x2, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  F8000x32x2, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P8000x 8x8, AUTOCONVERTPCM) returns 88890008
+    render.c:686: Test marked todo: Initialize(exclus.,  P8000x16x8, AUTOCONVERTPCM) returns 88890008
+    render.c:686: Test marked todo: Initialize(exclus.,  P8000x32x8, AUTOCONVERTPCM) returns 88890008
+    render.c:686: Test marked todo: Initialize(exclus.,  F8000x32x8, AUTOCONVERTPCM) returns 88890008
+    render.c:686: Test marked todo: Initialize(exclus.,  P16000x 8x1, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P16000x16x1, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P16000x32x1, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  F16000x32x1, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P16000x 8x2, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P16000x16x2, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P16000x32x2, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  F16000x32x2, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P16000x 8x8, AUTOCONVERTPCM) returns 88890008
+    render.c:686: Test marked todo: Initialize(exclus.,  P16000x16x8, AUTOCONVERTPCM) returns 88890008
+    render.c:686: Test marked todo: Initialize(exclus.,  P16000x32x8, AUTOCONVERTPCM) returns 88890008
+    render.c:686: Test marked todo: Initialize(exclus.,  F16000x32x8, AUTOCONVERTPCM) returns 88890008
+    render.c:686: Test marked todo: Initialize(exclus.,  P22050x 8x1, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P22050x16x1, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P22050x32x1, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  F22050x32x1, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P22050x 8x2, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P22050x16x2, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P22050x32x2, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  F22050x32x2, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P22050x 8x8, AUTOCONVERTPCM) returns 88890008
+    render.c:686: Test marked todo: Initialize(exclus.,  P22050x16x8, AUTOCONVERTPCM) returns 88890008
+    render.c:686: Test marked todo: Initialize(exclus.,  P22050x32x8, AUTOCONVERTPCM) returns 88890008
+    render.c:686: Test marked todo: Initialize(exclus.,  F22050x32x8, AUTOCONVERTPCM) returns 88890008
+    render.c:686: Test marked todo: Initialize(exclus.,  P44100x 8x1, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P44100x16x1, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P44100x32x1, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  F44100x32x1, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P44100x 8x2, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Test marked todo: Initialize(exclus.,  P44100x16x2, AUTOCONVERTPCM) returns 8889000e
+    render.c:686: Line has been silenced after 42 occurrences
+    render.c:583: IsSupported(shared , P8000x 8x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P8000x 8x1) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P8000x 8x1, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P8000x16x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P8000x16x1) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P8000x16x1, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P8000x32x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P8000x32x1) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P8000x32x1, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , F8000x32x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, F8000x32x1) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  F8000x32x1, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P8000x 8x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P8000x 8x2) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P8000x 8x2, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P8000x16x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P8000x16x2) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P8000x16x2, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P8000x32x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P8000x32x2) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P8000x32x2, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , F8000x32x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, F8000x32x2) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  F8000x32x2, RATEADJUST) returns 00000000, expected 88890008
+    render.c:623: Test marked todo: Initialize(shared,  P8000x 8x8) returns 88890008, expected 80070057
+    render.c:654: Test marked todo: Initialize(shared,  P8000x 8x8, RATEADJUST) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  P8000x 8x8, AUTOCONVERTPCM) returns 88890008
+    render.c:623: Test marked todo: Initialize(shared,  P8000x16x8) returns 88890008, expected 80070057
+    render.c:654: Test marked todo: Initialize(shared,  P8000x16x8, RATEADJUST) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  P8000x16x8, AUTOCONVERTPCM) returns 88890008
+    render.c:623: Test marked todo: Initialize(shared,  P8000x32x8) returns 88890008, expected 80070057
+    render.c:654: Test marked todo: Initialize(shared,  P8000x32x8, RATEADJUST) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  P8000x32x8, AUTOCONVERTPCM) returns 88890008
+    render.c:623: Test marked todo: Initialize(shared,  F8000x32x8) returns 88890008, expected 80070057
+    render.c:654: Test marked todo: Initialize(shared,  F8000x32x8, RATEADJUST) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  F8000x32x8, AUTOCONVERTPCM) returns 88890008
+    render.c:583: IsSupported(shared , P16000x 8x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P16000x 8x1) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P16000x 8x1, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P16000x16x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P16000x16x1) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P16000x16x1, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P16000x32x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P16000x32x1) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P16000x32x1, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , F16000x32x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, F16000x32x1) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  F16000x32x1, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P16000x 8x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P16000x 8x2) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P16000x 8x2, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P16000x16x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P16000x16x2) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P16000x16x2, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P16000x32x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P16000x32x2) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P16000x32x2, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , F16000x32x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, F16000x32x2) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  F16000x32x2, RATEADJUST) returns 00000000, expected 88890008
+    render.c:623: Test marked todo: Initialize(shared,  P16000x 8x8) returns 88890008, expected 80070057
+    render.c:654: Test marked todo: Initialize(shared,  P16000x 8x8, RATEADJUST) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  P16000x 8x8, AUTOCONVERTPCM) returns 88890008
+    render.c:623: Test marked todo: Initialize(shared,  P16000x16x8) returns 88890008, expected 80070057
+    render.c:654: Test marked todo: Initialize(shared,  P16000x16x8, RATEADJUST) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  P16000x16x8, AUTOCONVERTPCM) returns 88890008
+    render.c:623: Test marked todo: Initialize(shared,  P16000x32x8) returns 88890008, expected 80070057
+    render.c:654: Test marked todo: Initialize(shared,  P16000x32x8, RATEADJUST) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  P16000x32x8, AUTOCONVERTPCM) returns 88890008
+    render.c:623: Test marked todo: Initialize(shared,  F16000x32x8) returns 88890008, expected 80070057
+    render.c:654: Test marked todo: Initialize(shared,  F16000x32x8, RATEADJUST) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  F16000x32x8, AUTOCONVERTPCM) returns 88890008
+    render.c:583: IsSupported(shared , P22050x 8x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P22050x 8x1) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P22050x 8x1, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P22050x16x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P22050x16x1) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P22050x16x1, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P22050x32x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P22050x32x1) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P22050x32x1, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , F22050x32x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, F22050x32x1) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  F22050x32x1, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P22050x 8x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P22050x 8x2) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P22050x 8x2, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P22050x16x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P22050x16x2) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P22050x16x2, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P22050x32x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P22050x32x2) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P22050x32x2, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , F22050x32x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, F22050x32x2) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  F22050x32x2, RATEADJUST) returns 00000000, expected 88890008
+    render.c:623: Test marked todo: Initialize(shared,  P22050x 8x8) returns 88890008, expected 80070057
+    render.c:654: Test marked todo: Initialize(shared,  P22050x 8x8, RATEADJUST) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  P22050x 8x8, AUTOCONVERTPCM) returns 88890008
+    render.c:623: Test marked todo: Initialize(shared,  P22050x16x8) returns 88890008, expected 80070057
+    render.c:654: Test marked todo: Initialize(shared,  P22050x16x8, RATEADJUST) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  P22050x16x8, AUTOCONVERTPCM) returns 88890008
+    render.c:623: Test marked todo: Initialize(shared,  P22050x32x8) returns 88890008, expected 80070057
+    render.c:654: Test marked todo: Initialize(shared,  P22050x32x8, RATEADJUST) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  P22050x32x8, AUTOCONVERTPCM) returns 88890008
+    render.c:623: Test marked todo: Initialize(shared,  F22050x32x8) returns 88890008, expected 80070057
+    render.c:654: Test marked todo: Initialize(shared,  F22050x32x8, RATEADJUST) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  F22050x32x8, AUTOCONVERTPCM) returns 88890008
+    render.c:583: IsSupported(shared , P44100x 8x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P44100x 8x1) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P44100x 8x1, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P44100x16x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P44100x16x1) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P44100x16x1, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P44100x32x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P44100x32x1) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P44100x32x1, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , F44100x32x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, F44100x32x1) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  F44100x32x1, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P44100x 8x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P44100x 8x2) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P44100x 8x2, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P44100x16x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P44100x16x2) returns 00000000, expected 00000001
+    render.c:654: Test marked todo: Initialize(shared,  P44100x16x2, RATEADJUST) returns 00000000, expected 88890008
+    render.c:583: IsSupported(shared , P44100x32x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P44100x32x2) returns 00000000, expected 00000001
+    render.c:654: Line has been silenced after 42 occurrences
+    render.c:583: IsSupported(shared , F44100x32x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, F44100x32x2) returns 00000000, expected 00000001
+    render.c:623: Test marked todo: Initialize(shared,  P44100x 8x8) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  P44100x 8x8, AUTOCONVERTPCM) returns 88890008
+    render.c:623: Test marked todo: Initialize(shared,  P44100x16x8) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  P44100x16x8, AUTOCONVERTPCM) returns 88890008
+    render.c:623: Test marked todo: Initialize(shared,  P44100x32x8) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  P44100x32x8, AUTOCONVERTPCM) returns 88890008
+    render.c:623: Test marked todo: Initialize(shared,  F44100x32x8) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  F44100x32x8, AUTOCONVERTPCM) returns 88890008
+    render.c:583: IsSupported(shared , P48000x 8x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P48000x 8x1) returns 00000000, expected 00000001
+    render.c:583: IsSupported(shared , P48000x16x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P48000x16x1) returns 00000000, expected 00000001
+    render.c:583: IsSupported(shared , P48000x32x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P48000x32x1) returns 00000000, expected 00000001
+    render.c:583: IsSupported(shared , F48000x32x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, F48000x32x1) returns 00000000, expected 00000001
+    render.c:583: IsSupported(shared , P48000x 8x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P48000x 8x2) returns 00000000, expected 00000001
+    render.c:583: IsSupported(shared , P48000x16x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P48000x16x2) returns 00000000, expected 00000001
+    render.c:583: IsSupported(shared , P48000x32x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P48000x32x2) returns 00000000, expected 00000001
+    render.c:583: IsSupported(shared , F48000x32x2)
+    render.c:594: Test marked todo: IsFormatSupported(shared, F48000x32x2) returns 00000000, expected 00000001
+    render.c:623: Test marked todo: Initialize(shared,  P48000x 8x8) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  P48000x 8x8, AUTOCONVERTPCM) returns 88890008
+    render.c:623: Test marked todo: Initialize(shared,  P48000x16x8) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  P48000x16x8, AUTOCONVERTPCM) returns 88890008
+    render.c:623: Test marked todo: Initialize(shared,  P48000x32x8) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  P48000x32x8, AUTOCONVERTPCM) returns 88890008
+    render.c:623: Test marked todo: Initialize(shared,  F48000x32x8) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  F48000x32x8, AUTOCONVERTPCM) returns 88890008
+    render.c:583: IsSupported(shared , P96000x 8x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P96000x 8x1) returns 00000000, expected 00000001
+    render.c:583: IsSupported(shared , P96000x16x1)
+    render.c:594: Test marked todo: IsFormatSupported(shared, P96000x16x1) returns 00000000, expected 00000001
+    render.c:583: Line has been silenced after 42 occurrences
+    render.c:594: Line has been silenced after 42 occurrences
+    render.c:623: Test marked todo: Initialize(shared,  P96000x 8x8) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  P96000x 8x8, AUTOCONVERTPCM) returns 88890008
+    render.c:623: Test marked todo: Initialize(shared,  P96000x16x8) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  P96000x16x8, AUTOCONVERTPCM) returns 88890008
+    render.c:623: Test marked todo: Initialize(shared,  P96000x32x8) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  P96000x32x8, AUTOCONVERTPCM) returns 88890008
+    render.c:623: Test marked todo: Initialize(shared,  F96000x32x8) returns 88890008, expected 80070057
+    render.c:682: Test marked todo: Initialize(shared,  F96000x32x8, AUTOCONVERTPCM) returns 88890008
+    0020:render: Silenced 282 todos, 0 skips and 78 traces.
+    0020:render: 4248 tests executed (175 marked as todo, 0 as flaky, 2 failures), 1 skipped.
+    levels: SILENT (0 active frames of 416256)
+wt_mmdevenum                 rc=0 [] mmdevenum
+    mmdevenum.c:114: Device found: {0.0.1.00000000}.{b808c440-cd7d-4f1d-b517-a62b7ced3529}
+    mmdevenum.c:393: connector count: 1
+    mmdevenum.c:408: connector 0 type: 1
+    0020:mmdevenum: 72 tests executed (0 marked as todo, 0 as flaky, 0 failures), 0 skipped.
+    levels: SILENT (0 active frames of 68608)
+wt_capture                   rc=0 [] capture
+    capture.c:445: Returned periods: 10.0000 ms 2.6666 ms
+    capture.c:457: pwfx: 00000000002A1CC0
+    capture.c:458: Tag: fffe
+    capture.c:459: bits: 32
+    capture.c:460: chan: 2
+    capture.c:461: rate: 48000
+    capture.c:462: align: 8
+    capture.c:463: extra: 22
+    capture.c:468: Res: 32
+    capture.c:469: Mask: 3
+    capture.c:470: Alg: FLOAT
+    capture.c:535: Returned latency: 20.0000 ms
+    capture.c:288: GetBufferSize 24000 period size 480
+    capture.c:307: Test marked todo: read 10 packets: No discontinuity at first packet
+    capture.c:671: Test marked todo: Initialize(exclus., P8000x 8x1) returns 8889000e
+    capture.c:718: Test marked todo: Initialize(exclus.,  P8000x 8x1, AUTOCONVERTPCM) returns 8889000e
+    capture.c:671: Test marked todo: Initialize(exclus., P8000x16x1) returns 8889000e
+    capture.c:718: Test marked todo: Initialize(exclus.,  P8000x16x1, AUTOCONVERTPCM) returns 8889000e
+    capture.c:671: Test marked todo: Initialize(exclus., P8000x32x1) returns 8889000e
+    capture.c:718: Test marked todo: Initialize(exclus.,  P8000x32x1, AUTOCONVERTPCM) returns 8889000e
+    capture.c:671: Test marked todo: Initialize(exclus., F8000x32x1) returns 8889000e
+    capture.c:718: Test marked todo: Initialize(exclus.,  F8000x32x1, AUTOCONVERTPCM) returns 8889000e
+    capture.c:671: Test marked todo: Initialize(exclus., P8000x 8x2) returns 8889000e
+    capture.c:718: Test marked todo: Initialize(exclus.,  P8000x 8x2, AUTOCONVERTPCM) returns 8889000e
+    capture.c:671: Test marked todo: Initialize(exclus., P8000x16x2) returns 8889000e
+    capture.c:718: Test marked todo: Initialize(exclus.,  P8000x16x2, AUTOCONVERTPCM) returns 8889000e
+    capture.c:671: Test marked todo: Initialize(exclus., P8000x32x2) returns 8889000e
+    capture.c:718: Test marked todo: Initialize(exclus.,  P8000x32x2, AUTOCONVERTPCM) returns 8889000e
+    capture.c:671: Test marked todo: Initialize(exclus., F8000x32x2) returns 8889000e
+    capture.c:718: Test marked todo: Initialize(exclus.,  F8000x32x2, AUTOCONVERTPCM) returns 8889000e
+    capture.c:718: Test marked todo: Initialize(exclus.,  P8000x 8x8, AUTOCONVERTPCM) returns 88890008
+    capture.c:718: Test marked todo: Initialize(exclus.,  P8000x16x8, AUTOCONVERTPCM) returns 88890008
+    capture.c:718: Test marked todo: Initialize(exclus.,  P8000x32x8, AUTOCONVERTPCM) returns 88890008
+    capture.c:718: Test marked todo: Initialize(exclus.,  F8000x32x8, AUTOCONVERTPCM) returns 88890008
+    capture.c:671: Test marked todo: Initialize(exclus., P16000x 8x1) returns 8889000e
+    capture.c:718: Test marked todo: Initialize(exclus.,  P16000x 8x1, AUTOCONVERTPCM) returns 8889000e
+    capture.c:671: Test marked todo: Initialize(exclus., P16000x16x1) returns 8889000e
+    capture.c:718: Test marked todo: Initialize(exclus.,  P16000x16x1, AUTOCONVERTPCM) returns 8889000e
+    capture.c:671: Test marked todo: Initialize(exclus., P16000x32x1) returns 8889000e
+    capture.c:718: Test marked todo: Initialize(exclus.,  P16000x32x1, AUTOCONVERTPCM) returns 8889000e
+    capture.c:671: Test marked todo: Initialize(exclus., F16000x32x1) returns 8889000e
+    capture.c:718: Test marked todo: Initialize(exclus.,  F16000x32x1, AUTOCONVERTPCM) returns 8889000e
+    capture.c:671: Test marked todo: Initialize(exclus., P16000x 8x2) returns 8889000e
+    capture.c:718: Test marked todo: Initialize(exclus.,  P16000x 8x2, AUTOCONVERTPCM) returns 8889000e
+    capture.c:671: Test marked todo: Initialize(exclus., P16000x16x2) returns 8889000e
+    capture.c:718: Test marked todo: Initialize(exclus.,  P16000x16x2, AUTOCONVERTPCM) returns 8889000e
+    capture.c:671: Test marked todo: Initialize(exclus., P16000x32x2) returns 8889000e
+    capture.c:718: Test marked todo: Initialize(exclus.,  P16000x32x2, AUTOCONVERTPCM) returns 8889000e
+    capture.c:671: Test marked todo: Initialize(exclus., F16000x32x2) returns 8889000e
+    capture.c:718: Test marked todo: Initialize(exclus.,  F16000x32x2, AUTOCONVERTPCM) returns 8889000e
+    capture.c:718: Test marked todo: Initialize(exclus.,  P16000x 8x8, AUTOCONVERTPCM) returns 88890008
+    capture.c:718: Test marked todo: Initialize(exclus.,  P16000x16x8, AUTOCONVERTPCM) returns 88890008
+    capture.c:718: Test marked todo: Initialize(exclus.,  P16000x32x8, AUTOCONVERTPCM) returns 88890008
+    capture.c:718: Test marked todo: Initialize(exclus.,  F16000x32x8, AUTOCONVERTPCM) returns 88890008
+    capture.c:671: Test marked todo: Initialize(exclus., P22050x 8x1) returns 8889000e
+    capture.c:718: Test marked todo: Initialize(exclus.,  P22050x 8x1, AUTOCONVERTPCM) returns 8889000e
+    capture.c:671: Test marked todo: Initialize(exclus., P22050x16x1) returns 8889000e
+    capture.c:718: Test marked todo: Initialize(exclus.,  P22050x16x1, AUTOCONVERTPCM) returns 8889000e
+    capture.c:671: Test marked todo: Initialize(exclus., P22050x32x1) returns 8889000e
+    capture.c:718: Test marked todo: Initialize(exclus.,  P22050x32x1, AUTOCONVERTPCM) returns 8889000e
+    capture.c:671: Test marked todo: Initialize(exclus., F22050x32x1) returns 8889000e
+    capture.c:718: Test marked todo: Initialize(exclus.,  F22050x32x1, AUTOCONVERTPCM) returns 8889000e
+    capture.c:671: Test marked todo: Initialize(exclus., P22050x 8x2) returns 8889000e
+    capture.c:718: Test marked todo: Initialize(exclus.,  P22050x 8x2, AUTOCONVERTPCM) returns 8889000e
+    capture.c:671: Test marked todo: Initialize(exclus., P22050x16x2) returns 8889000e
+    capture.c:718: Test marked todo: Initialize(exclus.,  P22050x16x2, AUTOCONVERTPCM) returns 8889000e
+    capture.c:671: Test marked todo: Initialize(exclus., P22050x32x2) returns 8889000e
+    capture.c:718: Test marked todo: Initialize(exclus.,  P22050x32x2, AUTOCONVERTPCM) returns 8889000e
+    capture.c:671: Test marked todo: Initialize(exclus., F22050x32x2) returns 8889000e
+    capture.c:718: Test marked todo: Initialize(exclus.,  F22050x32x2, AUTOCONVERTPCM) returns 8889000e
+    capture.c:718: Test marked todo: Initialize(exclus.,  P22050x 8x8, AUTOCONVERTPCM) returns 88890008
+    capture.c:718: Test marked todo: Initialize(exclus.,  P22050x16x8, AUTOCONVERTPCM) returns 88890008
+    capture.c:718: Test marked todo: Initialize(exclus.,  P22050x32x8, AUTOCONVERTPCM) returns 88890008
+    capture.c:718: Test marked todo: Initialize(exclus.,  F22050x32x8, AUTOCONVERTPCM) returns 88890008
+    capture.c:671: Test marked todo: Initialize(exclus., P44100x 8x1) returns 8889000e
+    capture.c:718: Test marked todo: Initialize(exclus.,  P44100x 8x1, AUTOCONVERTPCM) returns 8889000e
+    capture.c:671: Test marked todo: Initialize(exclus., P44100x16x1) returns 8889000e
+    capture.c:718: Test marked todo: Initialize(exclus.,  P44100x16x1, AUTOCONVERTPCM) returns 8889000e
+    capture.c:671: Test marked todo: Initialize(exclus., P44100x32x1) returns 8889000e
+    capture.c:718: Test marked todo: Initialize(exclus.,  P44100x32x1, AUTOCONVERTPCM) returns 8889000e
+    capture.c:671: Test marked todo: Initialize(exclus., F44100x32x1) returns 8889000e
+    capture.c:718: Test marked todo: Initialize(exclus.,  F44100x32x1, AUTOCONVERTPCM) returns 8889000e
+    capture.c:671: Test marked todo: Initialize(exclus., P44100x 8x2) returns 8889000e
+    capture.c:718: Test marked todo: Initialize(exclus.,  P44100x 8x2, AUTOCONVERTPCM) returns 8889000e
+    capture.c:671: Test marked todo: Initialize(exclus., P44100x16x2) returns 8889000e
+    capture.c:718: Test marked todo: Initialize(exclus.,  P44100x16x2, AUTOCONVERTPCM) returns 8889000e
+    capture.c:671: Test marked todo: Initialize(exclus., P44100x32x2) returns 8889000e
+    capture.c:718: Line has been silenced after 42 occurrences
+    capture.c:671: Test marked todo: Initialize(exclus., F44100x32x2) returns 8889000e
+    capture.c:671: Test marked todo: Initialize(exclus., P48000x 8x1) returns 8889000e
+    capture.c:671: Test marked todo: Initialize(exclus., P48000x16x1) returns 8889000e
+    capture.c:671: Test marked todo: Initialize(exclus., P48000x32x1) returns 8889000e
+    capture.c:671: Test marked todo: Initialize(exclus., F48000x32x1) returns 8889000e
+    capture.c:671: Test marked todo: Initialize(exclus., P48000x 8x2) returns 8889000e
+    capture.c:671: Test marked todo: Initialize(exclus., P48000x16x2) returns 8889000e
+    capture.c:671: Test marked todo: Initialize(exclus., P48000x32x2) returns 8889000e
+    capture.c:671: Test marked todo: Initialize(exclus., F48000x32x2) returns 8889000e
+    capture.c:671: Test marked todo: Initialize(exclus., P96000x 8x1) returns 8889000e
+    capture.c:671: Test marked todo: Initialize(exclus., P96000x16x1) returns 8889000e
+    capture.c:671: Line has been silenced after 42 occurrences
+    capture.c:622: IsSupported(shared , P8000x 8x1)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, P8000x 8x1) returns 00000000, expected 00000001
+    capture.c:692: Test marked todo: Initialize(shared,  P8000x 8x1, RATEADJUST) returns 00000000, expected 88890008
+    capture.c:622: IsSupported(shared , P8000x16x1)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, P8000x16x1) returns 00000000, expected 00000001
+    capture.c:692: Test marked todo: Initialize(shared,  P8000x16x1, RATEADJUST) returns 00000000, expected 88890008
+    capture.c:622: IsSupported(shared , P8000x32x1)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, P8000x32x1) returns 00000000, expected 00000001
+    capture.c:692: Test marked todo: Initialize(shared,  P8000x32x1, RATEADJUST) returns 00000000, expected 88890008
+    capture.c:622: IsSupported(shared , F8000x32x1)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, F8000x32x1) returns 00000000, expected 00000001
+    capture.c:692: Test marked todo: Initialize(shared,  F8000x32x1, RATEADJUST) returns 00000000, expected 88890008
+    capture.c:622: IsSupported(shared , P8000x 8x2)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, P8000x 8x2) returns 00000000, expected 00000001
+    capture.c:622: IsSupported(shared , P8000x16x2)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, P8000x16x2) returns 00000000, expected 00000001
+    capture.c:622: IsSupported(shared , P8000x32x2)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, P8000x32x2) returns 00000000, expected 00000001
+    capture.c:622: IsSupported(shared , F8000x32x2)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, F8000x32x2) returns 00000000, expected 00000001
+    capture.c:662: Test marked todo: Initialize(shared,  P8000x 8x8) returns 88890008, expected 80070057
+    capture.c:692: Test marked todo: Initialize(shared,  P8000x 8x8, RATEADJUST) returns 88890008, expected 80070057
+    capture.c:714: Test marked todo: Initialize(shared,  P8000x 8x8, AUTOCONVERTPCM) returns 88890008
+    capture.c:662: Test marked todo: Initialize(shared,  P8000x16x8) returns 88890008, expected 80070057
+    capture.c:692: Test marked todo: Initialize(shared,  P8000x16x8, RATEADJUST) returns 88890008, expected 80070057
+    capture.c:714: Test marked todo: Initialize(shared,  P8000x16x8, AUTOCONVERTPCM) returns 88890008
+    capture.c:662: Test marked todo: Initialize(shared,  P8000x32x8) returns 88890008, expected 80070057
+    capture.c:692: Test marked todo: Initialize(shared,  P8000x32x8, RATEADJUST) returns 88890008, expected 80070057
+    capture.c:714: Test marked todo: Initialize(shared,  P8000x32x8, AUTOCONVERTPCM) returns 88890008
+    capture.c:662: Test marked todo: Initialize(shared,  F8000x32x8) returns 88890008, expected 80070057
+    capture.c:692: Test marked todo: Initialize(shared,  F8000x32x8, RATEADJUST) returns 88890008, expected 80070057
+    capture.c:714: Test marked todo: Initialize(shared,  F8000x32x8, AUTOCONVERTPCM) returns 88890008
+    capture.c:622: IsSupported(shared , P16000x 8x1)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, P16000x 8x1) returns 00000000, expected 00000001
+    capture.c:692: Test marked todo: Initialize(shared,  P16000x 8x1, RATEADJUST) returns 00000000, expected 88890008
+    capture.c:622: IsSupported(shared , P16000x16x1)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, P16000x16x1) returns 00000000, expected 00000001
+    capture.c:692: Test marked todo: Initialize(shared,  P16000x16x1, RATEADJUST) returns 00000000, expected 88890008
+    capture.c:622: IsSupported(shared , P16000x32x1)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, P16000x32x1) returns 00000000, expected 00000001
+    capture.c:692: Test marked todo: Initialize(shared,  P16000x32x1, RATEADJUST) returns 00000000, expected 88890008
+    capture.c:622: IsSupported(shared , F16000x32x1)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, F16000x32x1) returns 00000000, expected 00000001
+    capture.c:692: Test marked todo: Initialize(shared,  F16000x32x1, RATEADJUST) returns 00000000, expected 88890008
+    capture.c:622: IsSupported(shared , P16000x 8x2)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, P16000x 8x2) returns 00000000, expected 00000001
+    capture.c:622: IsSupported(shared , P16000x16x2)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, P16000x16x2) returns 00000000, expected 00000001
+    capture.c:622: IsSupported(shared , P16000x32x2)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, P16000x32x2) returns 00000000, expected 00000001
+    capture.c:622: IsSupported(shared , F16000x32x2)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, F16000x32x2) returns 00000000, expected 00000001
+    capture.c:662: Test marked todo: Initialize(shared,  P16000x 8x8) returns 88890008, expected 80070057
+    capture.c:692: Test marked todo: Initialize(shared,  P16000x 8x8, RATEADJUST) returns 88890008, expected 80070057
+    capture.c:714: Test marked todo: Initialize(shared,  P16000x 8x8, AUTOCONVERTPCM) returns 88890008
+    capture.c:662: Test marked todo: Initialize(shared,  P16000x16x8) returns 88890008, expected 80070057
+    capture.c:692: Test marked todo: Initialize(shared,  P16000x16x8, RATEADJUST) returns 88890008, expected 80070057
+    capture.c:714: Test marked todo: Initialize(shared,  P16000x16x8, AUTOCONVERTPCM) returns 88890008
+    capture.c:662: Test marked todo: Initialize(shared,  P16000x32x8) returns 88890008, expected 80070057
+    capture.c:692: Test marked todo: Initialize(shared,  P16000x32x8, RATEADJUST) returns 88890008, expected 80070057
+    capture.c:714: Test marked todo: Initialize(shared,  P16000x32x8, AUTOCONVERTPCM) returns 88890008
+    capture.c:662: Test marked todo: Initialize(shared,  F16000x32x8) returns 88890008, expected 80070057
+    capture.c:692: Test marked todo: Initialize(shared,  F16000x32x8, RATEADJUST) returns 88890008, expected 80070057
+    capture.c:714: Test marked todo: Initialize(shared,  F16000x32x8, AUTOCONVERTPCM) returns 88890008
+    capture.c:622: IsSupported(shared , P22050x 8x1)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, P22050x 8x1) returns 00000000, expected 00000001
+    capture.c:692: Test marked todo: Initialize(shared,  P22050x 8x1, RATEADJUST) returns 00000000, expected 88890008
+    capture.c:622: IsSupported(shared , P22050x16x1)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, P22050x16x1) returns 00000000, expected 00000001
+    capture.c:692: Test marked todo: Initialize(shared,  P22050x16x1, RATEADJUST) returns 00000000, expected 88890008
+    capture.c:622: IsSupported(shared , P22050x32x1)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, P22050x32x1) returns 00000000, expected 00000001
+    capture.c:692: Test marked todo: Initialize(shared,  P22050x32x1, RATEADJUST) returns 00000000, expected 88890008
+    capture.c:622: IsSupported(shared , F22050x32x1)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, F22050x32x1) returns 00000000, expected 00000001
+    capture.c:692: Test marked todo: Initialize(shared,  F22050x32x1, RATEADJUST) returns 00000000, expected 88890008
+    capture.c:622: IsSupported(shared , P22050x 8x2)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, P22050x 8x2) returns 00000000, expected 00000001
+    capture.c:622: IsSupported(shared , P22050x16x2)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, P22050x16x2) returns 00000000, expected 00000001
+    capture.c:622: IsSupported(shared , P22050x32x2)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, P22050x32x2) returns 00000000, expected 00000001
+    capture.c:622: IsSupported(shared , F22050x32x2)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, F22050x32x2) returns 00000000, expected 00000001
+    capture.c:662: Test marked todo: Initialize(shared,  P22050x 8x8) returns 88890008, expected 80070057
+    capture.c:692: Test marked todo: Initialize(shared,  P22050x 8x8, RATEADJUST) returns 88890008, expected 80070057
+    capture.c:714: Test marked todo: Initialize(shared,  P22050x 8x8, AUTOCONVERTPCM) returns 88890008
+    capture.c:662: Test marked todo: Initialize(shared,  P22050x16x8) returns 88890008, expected 80070057
+    capture.c:692: Test marked todo: Initialize(shared,  P22050x16x8, RATEADJUST) returns 88890008, expected 80070057
+    capture.c:714: Test marked todo: Initialize(shared,  P22050x16x8, AUTOCONVERTPCM) returns 88890008
+    capture.c:662: Test marked todo: Initialize(shared,  P22050x32x8) returns 88890008, expected 80070057
+    capture.c:692: Test marked todo: Initialize(shared,  P22050x32x8, RATEADJUST) returns 88890008, expected 80070057
+    capture.c:714: Test marked todo: Initialize(shared,  P22050x32x8, AUTOCONVERTPCM) returns 88890008
+    capture.c:662: Test marked todo: Initialize(shared,  F22050x32x8) returns 88890008, expected 80070057
+    capture.c:692: Test marked todo: Initialize(shared,  F22050x32x8, RATEADJUST) returns 88890008, expected 80070057
+    capture.c:714: Test marked todo: Initialize(shared,  F22050x32x8, AUTOCONVERTPCM) returns 88890008
+    capture.c:622: IsSupported(shared , P44100x 8x1)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, P44100x 8x1) returns 00000000, expected 00000001
+    capture.c:692: Test marked todo: Initialize(shared,  P44100x 8x1, RATEADJUST) returns 00000000, expected 88890008
+    capture.c:622: IsSupported(shared , P44100x16x1)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, P44100x16x1) returns 00000000, expected 00000001
+    capture.c:692: Test marked todo: Initialize(shared,  P44100x16x1, RATEADJUST) returns 00000000, expected 88890008
+    capture.c:622: IsSupported(shared , P44100x32x1)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, P44100x32x1) returns 00000000, expected 00000001
+    capture.c:692: Test marked todo: Initialize(shared,  P44100x32x1, RATEADJUST) returns 00000000, expected 88890008
+    capture.c:622: IsSupported(shared , F44100x32x1)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, F44100x32x1) returns 00000000, expected 00000001
+    capture.c:692: Test marked todo: Initialize(shared,  F44100x32x1, RATEADJUST) returns 00000000, expected 88890008
+    capture.c:622: IsSupported(shared , P44100x 8x2)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, P44100x 8x2) returns 00000000, expected 00000001
+    capture.c:622: IsSupported(shared , P44100x16x2)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, P44100x16x2) returns 00000000, expected 00000001
+    capture.c:622: IsSupported(shared , P44100x32x2)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, P44100x32x2) returns 00000000, expected 00000001
+    capture.c:622: IsSupported(shared , F44100x32x2)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, F44100x32x2) returns 00000000, expected 00000001
+    capture.c:662: Test marked todo: Initialize(shared,  P44100x 8x8) returns 88890008, expected 80070057
+    capture.c:692: Test marked todo: Initialize(shared,  P44100x 8x8, RATEADJUST) returns 88890008, expected 80070057
+    capture.c:714: Test marked todo: Initialize(shared,  P44100x 8x8, AUTOCONVERTPCM) returns 88890008
+    capture.c:662: Test marked todo: Initialize(shared,  P44100x16x8) returns 88890008, expected 80070057
+    capture.c:692: Test marked todo: Initialize(shared,  P44100x16x8, RATEADJUST) returns 88890008, expected 80070057
+    capture.c:714: Test marked todo: Initialize(shared,  P44100x16x8, AUTOCONVERTPCM) returns 88890008
+    capture.c:662: Test marked todo: Initialize(shared,  P44100x32x8) returns 88890008, expected 80070057
+    capture.c:692: Test marked todo: Initialize(shared,  P44100x32x8, RATEADJUST) returns 88890008, expected 80070057
+    capture.c:714: Test marked todo: Initialize(shared,  P44100x32x8, AUTOCONVERTPCM) returns 88890008
+    capture.c:662: Test marked todo: Initialize(shared,  F44100x32x8) returns 88890008, expected 80070057
+    capture.c:692: Test marked todo: Initialize(shared,  F44100x32x8, RATEADJUST) returns 88890008, expected 80070057
+    capture.c:714: Test marked todo: Initialize(shared,  F44100x32x8, AUTOCONVERTPCM) returns 88890008
+    capture.c:622: IsSupported(shared , P48000x 8x1)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, P48000x 8x1) returns 00000000, expected 00000001
+    capture.c:692: Test marked todo: Initialize(shared,  P48000x 8x1, RATEADJUST) returns 00000000, expected 88890008
+    capture.c:622: IsSupported(shared , P48000x16x1)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, P48000x16x1) returns 00000000, expected 00000001
+    capture.c:692: Test marked todo: Initialize(shared,  P48000x16x1, RATEADJUST) returns 00000000, expected 88890008
+    capture.c:622: IsSupported(shared , P48000x32x1)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, P48000x32x1) returns 00000000, expected 00000001
+    capture.c:692: Test marked todo: Initialize(shared,  P48000x32x1, RATEADJUST) returns 00000000, expected 88890008
+    capture.c:622: IsSupported(shared , F48000x32x1)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, F48000x32x1) returns 00000000, expected 00000001
+    capture.c:692: Test marked todo: Initialize(shared,  F48000x32x1, RATEADJUST) returns 00000000, expected 88890008
+    capture.c:622: IsSupported(shared , P48000x 8x2)
+    capture.c:622: IsSupported(shared , P48000x16x2)
+    capture.c:622: IsSupported(shared , P48000x32x2)
+    capture.c:622: IsSupported(shared , F48000x32x2)
+    capture.c:662: Test marked todo: Initialize(shared,  P48000x 8x8) returns 88890008, expected 80070057
+    capture.c:692: Test marked todo: Initialize(shared,  P48000x 8x8, RATEADJUST) returns 88890008, expected 80070057
+    capture.c:714: Test marked todo: Initialize(shared,  P48000x 8x8, AUTOCONVERTPCM) returns 88890008
+    capture.c:662: Test marked todo: Initialize(shared,  P48000x16x8) returns 88890008, expected 80070057
+    capture.c:692: Test marked todo: Initialize(shared,  P48000x16x8, RATEADJUST) returns 88890008, expected 80070057
+    capture.c:714: Test marked todo: Initialize(shared,  P48000x16x8, AUTOCONVERTPCM) returns 88890008
+    capture.c:662: Test marked todo: Initialize(shared,  P48000x32x8) returns 88890008, expected 80070057
+    capture.c:692: Test marked todo: Initialize(shared,  P48000x32x8, RATEADJUST) returns 88890008, expected 80070057
+    capture.c:714: Test marked todo: Initialize(shared,  P48000x32x8, AUTOCONVERTPCM) returns 88890008
+    capture.c:662: Test marked todo: Initialize(shared,  F48000x32x8) returns 88890008, expected 80070057
+    capture.c:692: Test marked todo: Initialize(shared,  F48000x32x8, RATEADJUST) returns 88890008, expected 80070057
+    capture.c:714: Test marked todo: Initialize(shared,  F48000x32x8, AUTOCONVERTPCM) returns 88890008
+    capture.c:622: IsSupported(shared , P96000x 8x1)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, P96000x 8x1) returns 00000000, expected 00000001
+    capture.c:692: Test marked todo: Initialize(shared,  P96000x 8x1, RATEADJUST) returns 00000000, expected 88890008
+    capture.c:622: IsSupported(shared , P96000x16x1)
+    capture.c:633: Test marked todo: IsFormatSupported(shared, P96000x16x1) returns 00000000, expected 00000001
+    capture.c:692: Test marked todo: Initialize(shared,  P96000x16x1, RATEADJUST) returns 00000000, expected 88890008
+    capture.c:622: Line has been silenced after 42 occurrences
+    capture.c:633: Test marked todo: IsFormatSupported(shared, P96000x32x1) returns 00000000, expected 00000001
+    capture.c:692: Line has been silenced after 42 occurrences
+    capture.c:633: Test marked todo: IsFormatSupported(shared, F96000x32x1) returns 00000000, expected 00000001
+    capture.c:633: Test marked todo: IsFormatSupported(shared, P96000x 8x2) returns 00000000, expected 00000001
+    capture.c:633: Test marked todo: IsFormatSupported(shared, P96000x16x2) returns 00000000, expected 00000001
+    capture.c:633: Line has been silenced after 42 occurrences
+    capture.c:662: Test marked todo: Initialize(shared,  P96000x 8x8) returns 88890008, expected 80070057
+    capture.c:714: Test marked todo: Initialize(shared,  P96000x 8x8, AUTOCONVERTPCM) returns 88890008
+    capture.c:662: Test marked todo: Initialize(shared,  P96000x16x8) returns 88890008, expected 80070057
+    capture.c:714: Test marked todo: Initialize(shared,  P96000x16x8, AUTOCONVERTPCM) returns 88890008
+    capture.c:662: Test marked todo: Initialize(shared,  P96000x32x8) returns 88890008, expected 80070057
+    capture.c:714: Test marked todo: Initialize(shared,  P96000x32x8, AUTOCONVERTPCM) returns 88890008
+    capture.c:662: Test marked todo: Initialize(shared,  F96000x32x8) returns 88890008, expected 80070057
+    capture.c:714: Test marked todo: Initialize(shared,  F96000x32x8, AUTOCONVERTPCM) returns 88890008
+    0020:capture: Silenced 304 todos, 0 skips and 78 traces.
+    0020:capture: 6047 tests executed (217 marked as todo, 0 as flaky, 0 failures), 0 skipped.
+    levels: SILENT (0 active frames of 145664)
+wt_propstore                 rc=4 [] propstore
+    propstore.c:55: guid: {2fd2669d-5984-4a31-8c65-ff8d3bfa0659}
+    propstore.c:85: Test succeeded inside todo block: Got bit depth 16
+    propstore.c:86: Test succeeded inside todo block: Got subformat {00000001-0000-0010-8000-00aa00389b71}
+    propstore.c:104: device interface: L"{2FD2669D-5984-4A31-8C65-FF8D3BFA0659}"
+    propstore.c:55: guid: {d7d3749d-d10d-4eb2-af9d-62294235f685}
+    propstore.c:85: Test succeeded inside todo block: Got bit depth 16
+    propstore.c:86: Test succeeded inside todo block: Got subformat {00000001-0000-0010-8000-00aa00389b71}
+    propstore.c:104: device interface: L"{D7D3749D-D10D-4EB2-AF9D-62294235F685}"
+    0020:propstore: 77 tests executed (0 marked as todo, 0 as flaky, 4 failures), 0 skipped.
+    levels: SILENT (0 active frames of 68608)
+wt_dependency                rc=0 [] dependency
+    0020:dependency: 11 tests executed (0 marked as todo, 0 as flaky, 0 failures), 0 skipped.
+    levels: SILENT (0 active frames of 70656)
