@@ -1176,6 +1176,10 @@ apply_all_in_dir() {
     echo "WINE: -SPATIAL AUDIO- mmdevapi: dynamic spatial audio objects and static object channel order fixes"
     apply_all_in_dir "../patches/wine-hotfixes/spatial-audio/"
 
+    # +microsecs time stamps in logs were wrong once the PC had been up for more than 10.67 days (64-bit overflow)
+    echo "WINE: ntdll: avoid an overflow in the +microsecs time stamps"
+    apply_patch "../patches/wine-hotfixes/pending/ntdll-avoid-an-overflow-in-the-microsecs-time-stamps.patch"
+
     echo "WINE: RUN AUTOCONF TOOLS/MAKE_REQUESTS"
     autoreconf -f
     ./tools/make_requests
