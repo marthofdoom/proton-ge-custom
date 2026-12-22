@@ -1184,9 +1184,9 @@ apply_all_in_dir() {
     echo "WINE: ntdll: avoid an overflow in the +microsecs time stamps"
     apply_patch "../patches/wine-hotfixes/pending/ntdll-avoid-an-overflow-in-the-microsecs-time-stamps.patch"
 
-    # WINEDEBUG=+microsecs,+pid,+frametime prints one line per present call; nothing happens when the channel is off
-    echo "WINE: win32u, opengl32: add a frametime debug channel with one line per present call"
-    apply_patch "../patches/wine-hotfixes/pending/win32u-opengl32-frametime-channel.patch"
+    # Frame times for external readers in shared memory, only while a reader has created /dev/shm/proton-frametime-<uid>; see docs/FRAMETIME.md
+    echo "WINE: win32u: publish present times for external readers"
+    apply_patch "../patches/wine-hotfixes/pending/win32u-publish-present-times-for-external-readers.patch"
 
     echo "WINE: RUN AUTOCONF TOOLS/MAKE_REQUESTS"
     autoreconf -f
