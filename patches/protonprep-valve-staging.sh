@@ -1176,6 +1176,10 @@ apply_all_in_dir() {
     echo "WINE: -SPATIAL AUDIO- mmdevapi: dynamic spatial audio objects and static object channel order fixes"
     apply_all_in_dir "../patches/wine-hotfixes/spatial-audio/"
 
+    # Without PROTON_SPATIAL_AUDIO_OBJECTS, offer the dynamic objects when the game plays to the Merismus renderer
+    echo "WINE: -SPATIAL AUDIO- mmdevapi: offer dynamic spatial audio objects on the Merismus sink"
+    apply_patch "../patches/wine-hotfixes/pending/mmdevapi-offer-spatial-audio-objects-on-the-merismus-sink.patch"
+
     # +microsecs time stamps in logs were wrong once the PC had been up for more than 10.67 days (64-bit overflow)
     echo "WINE: ntdll: avoid an overflow in the +microsecs time stamps"
     apply_patch "../patches/wine-hotfixes/pending/ntdll-avoid-an-overflow-in-the-microsecs-time-stamps.patch"
