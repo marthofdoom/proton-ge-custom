@@ -33,7 +33,8 @@ disables the interface. The folder must be on a tmpfs: on a disk, writing the fi
 and a full disk can crash the game.
 
 If Steam runs in a sandbox with its own `/dev/shm`, run the reader in the sandbox too, or select a folder on a tmpfs
-that both can see. Use one folder per PID namespace, as processes with the same PID would replace each other's file.
+that both can see. The same goes for a user namespace that changes the user ID (`unshare -r`): the game then looks for the
+folder of the other ID. Use one folder per PID namespace, as processes with the same PID would replace each other's file.
 
 ## File format, version 1
 
@@ -162,5 +163,6 @@ while True:
 * Generated frames are counted if the game presents them itself (DLSS or FSR frame generation), but not if they are
   added below Wine (lsfg-vk, the driver, gamescope).
 * Software-rendered windows (GDI) and front buffer rendering in OpenGL are not counted.
-* Tested with Direct3D 11 through DXVK (Vulkan) and wined3d, and with OpenGL on X11, each in 32-bit and 64-bit.
-  Direct3D 12 (VKD3D-Proton), D7VK, OpenGL on Wayland, Flatpak and aarch64 are expected to work, but untested.
+* Tested with Direct3D 11 through DXVK (Vulkan) and wined3d, and with OpenGL on X11, each in 32-bit and 64-bit, and with
+  Direct3D 12 through VKD3D-Proton in 64-bit (also a game in Steam's container, on a Steam Deck). D7VK, OpenGL on Wayland,
+  Flatpak and aarch64 are expected to work, but untested.
