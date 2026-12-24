@@ -309,6 +309,10 @@ apply_all_in_dir() {
     echo "WINE: -CUSTOM- ETASSH WINE-WAYLAND+ PATCHES"
     apply_all_in_dir "../patches/wine-hotfixes/wine-wayland/"
 
+    # Frame times for external readers in shared memory, only while a reader has created /dev/shm/proton-frametime-<uid>; see docs/FRAMETIME.md
+    echo "WINE: win32u: publish present times for external readers"
+    apply_patch "../patches/wine-hotfixes/pending/win32u-publish-present-times-for-external-readers.patch"
+
     echo "WINE: RUN AUTOCONF TOOLS/MAKE_REQUESTS"
     autoreconf -f
     ./tools/make_requests
