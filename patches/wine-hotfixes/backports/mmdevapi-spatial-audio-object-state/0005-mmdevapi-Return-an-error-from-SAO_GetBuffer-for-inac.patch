@@ -1,0 +1,54 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Paul Gofman <pgofman@codeweavers.com>
+Date: Thu, 3 Dec 2026 13:46:11 -0600
+Subject: [PATCH] mmdevapi: Return an error from SAO_GetBuffer() for inactive
+ SAO.
+
+CW-Bug-Id: #28119
+---
+ dlls/mmdevapi/spatialaudio.c       | 6 ++++++
+ dlls/mmdevapi/tests/spatialaudio.c | 4 ++--
+ 2 files changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/dlls/mmdevapi/spatialaudio.c b/dlls/mmdevapi/spatialaudio.c
+index 886bc1d9..69e443eb 100644
+--- a/dlls/mmdevapi/spatialaudio.c
++++ b/dlls/mmdevapi/spatialaudio.c
+@@ -212,6 +212,12 @@ static HRESULT WINAPI SAO_GetBuffer(ISpatialAudioObject *iface,
+         return SPTLAUDCLNT_E_OUT_OF_ORDER;
+     }
+ 
++    if(!This->is_active){
++        LeaveCriticalSection(&This->sa_stream->lock);
++        WARN("%p is not active.\n", This);
++        return SPTLAUDCLNT_E_RESOURCES_INVALIDATED;
++    }
++
+     *buffer = (BYTE *)This->buf;
+     *bytes = This->sa_stream->update_frames *
+         This->sa_stream->sa_client->object_fmtex.Format.nBlockAlign;
+diff --git a/dlls/mmdevapi/tests/spatialaudio.c b/dlls/mmdevapi/tests/spatialaudio.c
+index 698ddee8..152088a0 100644
+--- a/dlls/mmdevapi/tests/spatialaudio.c
++++ b/dlls/mmdevapi/tests/spatialaudio.c
+@@ -446,7 +446,7 @@ static void test_audio_object_buffers(void)
+ 
+     /* expect the object that was not updated last cycle to be invalidated */
+     hr = ISpatialAudioObject_GetBuffer(sao[ARRAYSIZE(sao) - 1], &buffer, &buffer_length);
+-    todo_wine ok(hr == SPTLAUDCLNT_E_RESOURCES_INVALIDATED, "Expected audio object to be invalidated: 0x%08lx\n", hr);
++    ok(hr == SPTLAUDCLNT_E_RESOURCES_INVALIDATED, "Expected audio object to be invalidated: 0x%08lx\n", hr);
+ 
+     for (i = 0; i < ARRAYSIZE(sao) - 1; i++)
+     {
+@@ -461,7 +461,7 @@ static void test_audio_object_buffers(void)
+         ok(!is_active, "got %d.\n", is_active);
+ 
+         hr = ISpatialAudioObject_GetBuffer(sao[i], &buffer, &buffer_length);
+-        todo_wine ok(hr == SPTLAUDCLNT_E_RESOURCES_INVALIDATED, "Expected audio object to be invalidated: 0x%08lx\n", hr);
++        ok(hr == SPTLAUDCLNT_E_RESOURCES_INVALIDATED, "Expected audio object to be invalidated: 0x%08lx\n", hr);
+     }
+ 
+     hr = ISpatialAudioObject_IsActive(sao[0], &is_active);
+-- 
+2.47.3
+

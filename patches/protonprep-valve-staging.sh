@@ -317,6 +317,19 @@ apply_all_in_dir() {
     echo "WINE: ntdll: avoid an overflow in the +microsecs time stamps"
     apply_patch "../patches/wine-hotfixes/pending/ntdll-avoid-an-overflow-in-the-microsecs-time-stamps.patch"
 
+    # State of spatial audio objects (IsActive, SetEndOfStream) by Paul Gofman, from the Wine tree of GE-Proton11-19. The patches below build on it
+    echo "WINE: -BACKPORT- mmdevapi: track the state of spatial audio objects"
+    apply_all_in_dir "../patches/wine-hotfixes/backports/mmdevapi-spatial-audio-object-state/"
+
+    # Windows Spatial Audio (ISpatialAudioClient). 0001-0003: static objects play on the right channels, always on.
+    # 0004: dynamic objects panned into a 7.1.4 bed in mmdevapi, opt-in with PROTON_SPATIAL_AUDIO_OBJECTS=<count> (up to 128).
+    echo "WINE: -SPATIAL AUDIO- mmdevapi: dynamic spatial audio objects and static object channel order fixes"
+    apply_all_in_dir "../patches/wine-hotfixes/spatial-audio/"
+
+    # Without PROTON_SPATIAL_AUDIO_OBJECTS, offer the dynamic objects when the game plays to the Merismus renderer
+    echo "WINE: -SPATIAL AUDIO- mmdevapi: offer dynamic spatial audio objects on the Merismus sink"
+    apply_patch "../patches/wine-hotfixes/pending/mmdevapi-offer-spatial-audio-objects-on-the-merismus-sink.patch"
+
     echo "WINE: RUN AUTOCONF TOOLS/MAKE_REQUESTS"
     autoreconf -f
     ./tools/make_requests

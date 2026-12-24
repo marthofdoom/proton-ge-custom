@@ -1,0 +1,222 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: marthofdoom <42224588+marthofdoom@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 21:21:47 -0800
+Subject: [PATCH] mmdevapi: HACK: Offer dynamic spatial audio objects on the
+ Merismus sink.
+
+Without PROTON_SPATIAL_AUDIO_OBJECTS, an ISpatialAudioClient offers 128
+dynamic objects when its endpoint plays to the Merismus binaural
+renderer (PipeWire node merismus.sink, "Merismus Spatial Audio"; before
+the rename hrtf.sink, "HRTF Spatial Audio"). PROTON_SPATIAL_AUDIO_OBJECTS=0
+turns that off, any other count is used as before.
+
+An endpoint of that sink is recognized by its driver name or description,
+and needs a mix format with more than two channels to take the bed.
+The default endpoint of winepulse has no name; it plays to the sink named
+in PULSE_SINK, which then has to be an endpoint of the spatial sink.
+Without the variable the driver doesn't tell which sink is the default, so
+it is taken for the spatial sink only when that is the single endpoint
+with the mix format of the default endpoint.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+---
+ dlls/mmdevapi/devenum.c          | 139 +++++++++++++++++++++++++++++++
+ dlls/mmdevapi/mmdevapi_private.h |   1 +
+ dlls/mmdevapi/spatialaudio.c     |   9 +-
+ 3 files changed, 146 insertions(+), 3 deletions(-)
+
+diff --git a/dlls/mmdevapi/devenum.c b/dlls/mmdevapi/devenum.c
+index 2bbcdbfa..07dc60c3 100644
+--- a/dlls/mmdevapi/devenum.c
++++ b/dlls/mmdevapi/devenum.c
+@@ -2015,3 +2015,142 @@ static HRESULT DeviceTopology_Create(IMMDevice *device, IDeviceTopology **ppv)
+ 
+     return S_OK;
+ }
++
++/* HACK: Recognize the render endpoints of the Merismus binaural renderer, a
++ * PipeWire node that takes a channel bed (it was called hrtf-linux before). */
++static BOOL is_spatial_sink_name(const char *name)
++{
++    return !strcmp(name, "merismus.sink") || !strcmp(name, "hrtf.sink");
++}
++
++struct mix_layout
++{
++    WORD channels;
++    DWORD rate;
++    DWORD mask;
++};
++
++static BOOL get_mix_layout(MMDevice *device, struct mix_layout *layout)
++{
++    IAudioClient *client;
++    WAVEFORMATEX *fmt;
++    HRESULT hr;
++
++    if (FAILED(AudioClient_Create(&device->devguid, &device->IMMDevice_iface, &client)))
++        return FALSE;
++    hr = IAudioClient_GetMixFormat(client, &fmt);
++    IAudioClient_Release(client);
++    if (FAILED(hr))
++        return FALSE;
++
++    layout->channels = fmt->nChannels;
++    layout->rate = fmt->nSamplesPerSec;
++    layout->mask = fmt->wFormatTag == WAVE_FORMAT_EXTENSIBLE ?
++            ((WAVEFORMATEXTENSIBLE *)fmt)->dwChannelMask : 0;
++    CoTaskMemFree(fmt);
++    return TRUE;
++}
++
++/* A stereo sink has no use for a channel bed. */
++static BOOL is_spatial_sink_device(MMDevice *device, const char *name)
++{
++    struct mix_layout layout;
++    PROPVARIANT pv;
++    BOOL ret;
++
++    if (!get_mix_layout(device, &layout) || layout.channels <= 2)
++        return FALSE;
++    if (is_spatial_sink_name(name))
++        return TRUE;
++
++    PropVariantInit(&pv);
++    if (FAILED(MMDevice_GetPropValue(&device->devguid, device->flow,
++            (const PROPERTYKEY *)&DEVPKEY_DeviceInterface_FriendlyName, &pv)))
++        return FALSE;
++    ret = pv.vt == VT_LPWSTR && pv.pwszVal &&
++            (!wcscmp(pv.pwszVal, L"Merismus Spatial Audio") || !wcscmp(pv.pwszVal, L"HRTF Spatial Audio"));
++    PropVariantClear(&pv);
++    return ret;
++}
++
++/* The default endpoint of winepulse has no name: its streams play to the sink
++ * in target, or to the default sink of the server. The driver doesn't tell
++ * which sink that is, but the endpoint mirrors its mix format: take it for the
++ * spatial sink when that is the only endpoint with this format.
++ * Devices are only added when the driver is loaded, and never freed before
++ * mmdevapi is unloaded, so the list needs no lock. */
++static BOOL default_endpoint_is_spatial_sink(MMDevice *def, const char *target)
++{
++    struct mix_layout def_layout, layout;
++    unsigned int matches = 0;
++    BOOL spatial = FALSE;
++    MMDevice *device;
++    EDataFlow flow;
++    char *name;
++
++    if (!target && !get_mix_layout(def, &def_layout))
++        return FALSE;
++
++    LIST_FOR_EACH_ENTRY(device, &device_list, MMDevice, entry)
++    {
++        if (device == def || device->flow != eRender || !(device->state & DEVICE_STATE_ACTIVE))
++            continue;
++        if (!drvs.pget_device_name_from_guid(&device->devguid, &name, &flow))
++            continue;
++        if (target)
++        {
++            if (!strcmp(name, target))
++            {
++                matches++;
++                spatial = is_spatial_sink_device(device, name);
++            }
++        }
++        else if (name[0] && get_mix_layout(device, &layout) &&
++                layout.channels == def_layout.channels &&
++                layout.rate == def_layout.rate && layout.mask == def_layout.mask)
++        {
++            matches++;
++            if (is_spatial_sink_device(device, name))
++                spatial = TRUE;
++        }
++        free(name);
++    }
++
++    TRACE("target %s, %u matching endpoints, spatial %d\n", debugstr_a(target), matches, spatial);
++    return spatial && matches == 1;
++}
++
++/* Whether streams of this endpoint play to the spatial sink. */
++BOOL is_spatial_sink_endpoint(IMMDevice *iface)
++{
++    MMDevice *device = impl_from_IMMDevice(iface);
++    char target[128];
++    WCHAR str[128];
++    EDataFlow flow;
++    char *name;
++    DWORD len;
++    BOOL ret;
++
++    if (device->flow != eRender || !drvs.pget_device_name_from_guid(&device->devguid, &name, &flow))
++        return FALSE;
++
++    if (name[0])
++    {
++        ret = is_spatial_sink_device(device, name);
++        free(name);
++        return ret;
++    }
++    free(name);
++
++    /* The default endpoint follows this variable of libpulse. */
++    if (wcscmp(drvs.module_name, L"winepulse.drv"))
++        return FALSE;
++
++    len = GetEnvironmentVariableW(L"PULSE_SINK", str, ARRAY_SIZE(str));
++    if (len >= ARRAY_SIZE(str))
++        return FALSE;
++    if (len && !WideCharToMultiByte(CP_UTF8, 0, str, -1, target, sizeof(target), NULL, NULL))
++        return FALSE;
++
++    return default_endpoint_is_spatial_sink(device, len ? target : NULL);
++}
+diff --git a/dlls/mmdevapi/mmdevapi_private.h b/dlls/mmdevapi/mmdevapi_private.h
+index 304487ea..71fb65e4 100644
+--- a/dlls/mmdevapi/mmdevapi_private.h
++++ b/dlls/mmdevapi/mmdevapi_private.h
+@@ -71,6 +71,7 @@ extern HRESULT AudioClient_Create(GUID *guid, IMMDevice *device, IAudioClient **
+ extern HRESULT AudioEndpointVolume_Create(MMDevice *parent, IAudioEndpointVolumeEx **ppv);
+ extern HRESULT AudioSessionManager_Create(IMMDevice *device, IAudioSessionManager2 **ppv);
+ extern HRESULT SpatialAudioClient_Create(IMMDevice *device, ISpatialAudioClient **out);
++extern BOOL is_spatial_sink_endpoint(IMMDevice *device);
+ 
+ extern HRESULT load_devices_from_reg(void);
+ extern HRESULT load_driver_devices(EDataFlow flow);
+diff --git a/dlls/mmdevapi/spatialaudio.c b/dlls/mmdevapi/spatialaudio.c
+index c4613cb9..50a1cd53 100644
+--- a/dlls/mmdevapi/spatialaudio.c
++++ b/dlls/mmdevapi/spatialaudio.c
+@@ -1427,14 +1427,17 @@ static IAudioFormatEnumeratorVtbl IAudioFormatEnumerator_vtbl = {
+ 
+ /* Dynamic objects make applications use their spatial audio path instead of
+  * a regular stream, so they are only offered on request. */
+-static UINT32 get_max_dynamic_objects(void)
++static UINT32 get_max_dynamic_objects(IMMDevice *mmdev)
+ {
+     WCHAR str[16];
+     DWORD len;
+     LONG count;
+ 
+     len = GetEnvironmentVariableW(L"PROTON_SPATIAL_AUDIO_OBJECTS", str, ARRAY_SIZE(str));
+-    if (!len || len >= ARRAY_SIZE(str))
++    /* HACK: Without the variable they are offered on the spatial sink. */
++    if (!len)
++        return is_spatial_sink_endpoint(mmdev) ? MAX_DYNAMIC_OBJECTS : 0;
++    if (len >= ARRAY_SIZE(str))
+         return 0;
+     count = wcstol(str, NULL, 10);
+     if (count <= 0)
+@@ -1502,7 +1505,7 @@ HRESULT SpatialAudioClient_Create(IMMDevice *mmdev, ISpatialAudioClient **out)
+     hr = IAudioClient_IsFormatSupported(aclient, AUDCLNT_SHAREMODE_SHARED, &obj->object_fmtex.Format, &closest);
+ 
+     /* Without dynamic objects the static objects keep their own channels. */
+-    obj->max_dynamic_objects = get_max_dynamic_objects();
++    obj->max_dynamic_objects = get_max_dynamic_objects(mmdev);
+     obj->top_speakers = !obj->max_dynamic_objects || use_top_speakers(aclient);
+ 
+     IAudioClient_Release(aclient);
+-- 
+2.47.3
+
