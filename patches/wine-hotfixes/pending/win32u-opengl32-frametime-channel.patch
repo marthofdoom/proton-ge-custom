@@ -1,0 +1,65 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: marthofdoom <42224588+marthofdoom@users.noreply.github.com>
+Date: Thu, 24 Dec 2026 09:50:09 -0800
+Subject: [PATCH] win32u, opengl32: Add a frametime debug channel with one line
+ per present call.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ dlls/opengl32/wgl.c  |  3 +++
+ dlls/win32u/vulkan.c | 11 +++++++++++
+ 2 files changed, 14 insertions(+)
+
+diff --git a/dlls/opengl32/wgl.c b/dlls/opengl32/wgl.c
+index 0c6bea28..7a366fdd 100644
+--- a/dlls/opengl32/wgl.c
++++ b/dlls/opengl32/wgl.c
+@@ -40,6 +40,7 @@
+ 
+ WINE_DEFAULT_DEBUG_CHANNEL(opengl);
+ WINE_DECLARE_DEBUG_CHANNEL(fps);
++WINE_DECLARE_DEBUG_CHANNEL(frametime);
+ 
+ static const MAT2 identity = { {0,1},{0,0},{0,0},{0,1} };
+ 
+@@ -917,6 +918,8 @@ BOOL WINAPI DECLSPEC_HOTPATCH wglSwapBuffers( HDC hdc )
+     struct wglSwapBuffers_params args = { .teb = NtCurrentTeb(), .hdc = hdc };
+     NTSTATUS status;
+ 
++    TRACE_(frametime)( "hdc %p\n", hdc );
++
+     if ((status = UNIX_CALL( wglSwapBuffers, &args ))) WARN( "wglSwapBuffers returned %#lx\n", status );
+     else if (TRACE_ON(fps))
+     {
+diff --git a/dlls/win32u/vulkan.c b/dlls/win32u/vulkan.c
+index 5c019c25..bf6ec340 100644
+--- a/dlls/win32u/vulkan.c
++++ b/dlls/win32u/vulkan.c
+@@ -46,6 +46,7 @@ static struct vulkan_funcs vulkan_funcs;
+ #ifdef SONAME_LIBVULKAN
+ 
+ WINE_DECLARE_DEBUG_CHANNEL(fps);
++WINE_DECLARE_DEBUG_CHANNEL(frametime);
+ 
+ static const struct vulkan_driver_funcs *driver_funcs;
+ 
+@@ -1641,6 +1642,16 @@ static VkResult win32u_vkQueuePresentKHR( VkQueue client_queue, const VkPresentI
+ 
+     TRACE( "queue %p, present_info %p\n", queue, present_info );
+ 
++    /* one line per present call and swapchain, stamped on entry; a wait inside the present shows up in the next interval */
++    if (TRACE_ON( frametime ))
++    {
++        for (i = 0; i < present_info->swapchainCount; i++)
++        {
++            struct swapchain *swapchain = swapchain_from_handle( present_info->pSwapchains[i] );
++            TRACE_(frametime)( "swapchain %p hwnd %p\n", swapchain, swapchain->surface->hwnd );
++        }
++    }
++
+     if (present_info->waitSemaphoreCount)
+     {
+         semaphores = malloc( present_info->waitSemaphoreCount * sizeof(*semaphores) );
+-- 
+2.47.3
+

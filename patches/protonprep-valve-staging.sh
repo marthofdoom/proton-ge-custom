@@ -330,6 +330,10 @@ apply_all_in_dir() {
     echo "WINE: -SPATIAL AUDIO- mmdevapi: offer dynamic spatial audio objects on the Merismus sink"
     apply_patch "../patches/wine-hotfixes/pending/mmdevapi-offer-spatial-audio-objects-on-the-merismus-sink.patch"
 
+    # WINEDEBUG=+microsecs,+pid,+frametime prints one line per present call; nothing happens when the channel is off
+    echo "WINE: win32u, opengl32: add a frametime debug channel with one line per present call"
+    apply_patch "../patches/wine-hotfixes/pending/win32u-opengl32-frametime-channel.patch"
+
     echo "WINE: RUN AUTOCONF TOOLS/MAKE_REQUESTS"
     autoreconf -f
     ./tools/make_requests
